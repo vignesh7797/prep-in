@@ -1,0 +1,15 @@
+{
+    "language": "CSS",
+    "practice_sets": [
+        {
+            "level": "basic",
+            "file": "basic.json",
+            "count": 10
+        },
+        {
+            "level": "intermediate",
+            "file": "intermediate.json",
+            "count": 10
+        }
+    ]
+}

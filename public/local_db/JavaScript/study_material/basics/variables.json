@@ -1,0 +1,44 @@
+{
+    "id": "variables",
+    "title": "Variables & Data Types",
+    "difficulty": "easy",
+    "estimatedTime": "10 min",
+    "theory": [
+        {
+            "heading": "What are Variables?",
+            "text": "Variables are containers for storing data values. In JavaScript, we have three ways to declare variables: var, let, and const. Each has different scoping rules and use cases."
+        },
+        {
+            "heading": "let vs const vs var",
+            "text": "Modern JavaScript prefers let and const over var. Use const by default for values that won't be reassigned, and let when you need to reassign. The var keyword has function scope and hoisting issues, making it less predictable."
+        },
+        {
+            "heading": "Data Types",
+            "text": "JavaScript has 7 primitive types: String, Number, Boolean, Undefined, Null, Symbol, and BigInt. There's also the Object type for complex data structures."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Variable Declaration",
+            "code": "// const - cannot be reassigned\nconst name = 'Alice';\nconst age = 25;\n\n// let - can be reassigned\nlet score = 100;\nscore = 150; // ✅ OK\n\n// var - avoid in modern JS\nvar city = 'NYC'; // ❌ Prefer const/let",
+            "explanation": "Use const by default. Only use let when you know the value will change. Avoid var due to hoisting and scope issues."
+        },
+        {
+            "title": "Const with Objects",
+            "code": "const user = { name: 'Bob', age: 30 };\n\n// ✅ Allowed - mutating properties\nuser.name = 'Alice';\nuser.age = 25;\n\n// ❌ Error - reassigning the variable\nuser = { name: 'Charlie' };",
+            "explanation": "const prevents reassignment of the variable itself, but doesn't make objects immutable. You can still modify object properties."
+        },
+        {
+            "title": "Primitive Types",
+            "code": "const str = 'Hello';        // String\nconst num = 42;             // Number\nconst bool = true;          // Boolean\nconst nothing = null;       // Null\nconst notDefined = undefined; // Undefined\nconst sym = Symbol('id');   // Symbol\nconst bigNum = 123n;        // BigInt",
+            "explanation": "JavaScript has 7 primitive types. Each serves a specific purpose in your code."
+        }
+    ],
+    "keyTakeaways": [
+        "Use const by default for immutable bindings",
+        "Use let when you need to reassign a variable",
+        "Avoid var in modern JavaScript",
+        "const doesn't make objects immutable, only the binding",
+        "JavaScript has 7 primitive types + Object"
+    ]
+}

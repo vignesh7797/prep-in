@@ -1,0 +1,21 @@
+{
+    "language": "Node.js",
+    "categories": [
+        {
+            "id": "basics",
+            "title": "Node.js Fundamentals",
+            "difficulty": "medium",
+            "color": "#339933",
+            "icon": "💚",
+            "topics": [
+                {
+                    "id": "nodejs-intro",
+                    "title": "Node.js Basics",
+                    "file": "basics/nodejs-intro.json",
+                    "estimatedTime": "15 min",
+                    "difficulty": "medium"
+                }
+            ]
+        }
+    ]
+}

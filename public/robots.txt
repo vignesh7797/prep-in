@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://prep-in.com
+
+# Sitemaps
+Sitemap: https://prep-in.com/sitemap.xml

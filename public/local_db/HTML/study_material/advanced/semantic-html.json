@@ -1,0 +1,49 @@
+{
+    "id": "semantic-html",
+    "title": "Semantic HTML5 Elements",
+    "difficulty": "hard",
+    "estimatedTime": "15 min",
+    "theory": [
+        {
+            "heading": "What is Semantic HTML?",
+            "text": "Semantic HTML uses elements that clearly describe their meaning to both browsers and developers. Instead of generic <div> and <span>, semantic elements like <header>, <nav>, <article>, and <footer> convey the purpose of content. This improves accessibility, SEO, and code maintainability."
+        },
+        {
+            "heading": "Document Structure Elements",
+            "text": "HTML5 introduced structural elements: <header> for introductory content, <nav> for navigation links, <main> for primary content (one per page), <article> for self-contained content, <section> for thematic grouping, <aside> for tangentially related content, and <footer> for closing information. These replace the old practice of using <div id='header'>."
+        },
+        {
+            "heading": "Content Sectioning",
+            "text": "Use <article> for independent, reusable content (blog posts, news articles, forum posts). Use <section> to group related content within an article or page. Use <aside> for sidebars, pull quotes, or related links. Each section should ideally have a heading (h1-h6) to establish hierarchy."
+        },
+        {
+            "heading": "Benefits of Semantic HTML",
+            "text": "Semantic HTML improves accessibility by helping screen readers navigate content, boosts SEO as search engines better understand page structure, makes code more readable and maintainable, and provides meaningful hooks for CSS styling without relying on classes. It's a best practice in modern web development."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Semantic Page Structure",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Semantic Page</title>\n</head>\n<body>\n  <header>\n    <h1>Site Title</h1>\n    <nav>\n      <a href=\"/\">Home</a>\n      <a href=\"/about\">About</a>\n      <a href=\"/contact\">Contact</a>\n    </nav>\n  </header>\n  \n  <main>\n    <article>\n      <h2>Article Title</h2>\n      <p>Article content...</p>\n    </article>\n  </main>\n  \n  <aside>\n    <h3>Related Links</h3>\n    <ul><li>Link 1</li></ul>\n  </aside>\n  \n  <footer>\n    <p>&copy; 2026 Company Name</p>\n  </footer>\n</body>\n</html>",
+            "explanation": "A complete semantic page structure. <header> contains site branding and navigation, <main> holds primary content (only one per page), <article> contains self-contained content, <aside> has related information, and <footer> contains closing content."
+        },
+        {
+            "title": "Article vs Section",
+            "code": "<!-- Article: self-contained, reusable content -->\n<article>\n  <h2>Blog Post Title</h2>\n  <p>Published on <time datetime=\"2026-02-17\">Feb 17, 2026</time></p>\n  \n  <section>\n    <h3>Introduction</h3>\n    <p>Intro content...</p>\n  </section>\n  \n  <section>\n    <h3>Main Points</h3>\n    <p>Main content...</p>\n  </section>\n  \n  <footer>\n    <p>Author: John Doe</p>\n  </footer>\n</article>\n\n<!-- Multiple articles in a page -->\n<article>\n  <h2>Another Post</h2>\n  <p>Content...</p>\n</article>",
+            "explanation": "Use <article> for content that makes sense on its own (could be syndicated). Use <section> to divide the article into thematic parts. Each article can have its own header and footer. The <time> element marks dates/times with machine-readable format."
+        },
+        {
+            "title": "Semantic vs Non-Semantic",
+            "code": "<!-- ❌ Non-semantic (old way) -->\n<div id=\"header\">\n  <div id=\"nav\">\n    <div class=\"nav-item\">Home</div>\n  </div>\n</div>\n<div id=\"content\">\n  <div class=\"post\">\n    <div class=\"post-title\">Title</div>\n  </div>\n</div>\n<div id=\"footer\">Footer</div>\n\n<!-- ✅ Semantic (modern way) -->\n<header>\n  <nav>\n    <a href=\"/\">Home</a>\n  </nav>\n</header>\n<main>\n  <article>\n    <h2>Title</h2>\n  </article>\n</main>\n<footer>Footer</footer>",
+            "explanation": "The semantic version is clearer, more accessible, and requires less CSS. Screen readers can navigate by landmarks, search engines understand structure better, and developers can understand the code faster."
+        }
+    ],
+    "keyTakeaways": [
+        "Use semantic elements instead of generic <div> whenever possible",
+        "One <main> element per page for primary content",
+        "Use <article> for self-contained content, <section> for thematic grouping",
+        "Always include <header> and <footer> for page structure",
+        "Semantic HTML improves accessibility, SEO, and maintainability",
+        "Each section should have a heading to establish hierarchy"
+    ]
+}

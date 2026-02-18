@@ -1,0 +1,39 @@
+{
+    "id": "arrays",
+    "title": "Arrays & Objects",
+    "difficulty": "easy",
+    "estimatedTime": "12 min",
+    "theory": [
+        {
+            "heading": "Array Methods (Map, Filter, Reduce)",
+            "text": "Modern JavaScript relies heavily on functional array methods. `map()` creates a new array by transforming elements. `filter()` creates a new array with elements that pass a test. `reduce()` accumulates values into a single result. These methods are immutable (they don't change the original array)."
+        },
+        {
+            "heading": "Object Manipulation",
+            "text": "Objects are key-value pairs. You can access properties via dot notation (`obj.prop`) or bracket notation (`obj['prop']`). `Object.keys()`, `Object.values()`, and `Object.entries()` are useful for iterating over objects. The Spread operator (`...`) is commonly used to shallow copy or merge objects."
+        },
+        {
+            "heading": "Mutability vs Immutability",
+            "text": "Arrays and Objects are reference types. Modifying them changes the original data. To avoid side effects (especially in React), we often create copies using spread syntax or methods like `concat()`/`slice()` before modifying."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Map, Filter, Reduce",
+            "code": "const nums = [1, 2, 3, 4, 5];\n\n// Double numbers\nconst doubled = nums.map(n => n * 2);\n\n// Get evens\nconst evens = nums.filter(n => n % 2 === 0);\n\n// Sum all\nconst sum = nums.reduce((acc, curr) => acc + curr, 0);\n\nconsole.log(doubled, evens, sum);",
+            "explanation": "These Higher-Order Functions are essential for clear, declarative data transformation."
+        },
+        {
+            "title": "Object Spread & Merging",
+            "code": "const user = { name: 'John', age: 30 };\nconst settings = { theme: 'dark' };\n\nconst profile = { ...user, ...settings, active: true };\n\nconsole.log(profile);\n// { name: 'John', age: 30, theme: 'dark', active: true }",
+            "explanation": "The spread operator (...) provides a concise way to merge objects or create shallow copies."
+        }
+    ],
+    "keyTakeaways": [
+        "Master `map`, `filter`, and `reduce` - they are used everywhere in modern JS.",
+        "Objects are reference types; be careful when mutating them directly.",
+        "Use the Spread operator `...` for clean copying and merging of arrays and objects.",
+        "Understand bracket notation `obj[key]` for dynamic property access.",
+        "Immutability patterns lead to fewer bugs and are required in libraries like React/Redux."
+    ]
+}

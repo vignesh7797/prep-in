@@ -1,0 +1,39 @@
+{
+    "id": "design-patterns",
+    "title": "Design Patterns",
+    "difficulty": "hard",
+    "estimatedTime": "30 min",
+    "theory": [
+        {
+            "heading": "Module Pattern",
+            "text": "The Module Pattern uses closures to create private scopes and expose only a public API. It's the foundation of modern JS modules. Before ES6 modules (`import`/`export`), this was the primary way to organize code and prevent global namespace pollution. IIFE (Immediately Invoked Function Expressions) are often used here."
+        },
+        {
+            "heading": "Singleton Pattern",
+            "text": "The Singleton Pattern ensures a class has only one instance and provides a global access point to it. This is useful for things like Database connections, Logging services, or a Redux store, where you want a single source of truth."
+        },
+        {
+            "heading": "Observer Pattern",
+            "text": "Also known as Pub/Sub (Publisher/Subscriber). An object (subject) maintains a list of dependents (observers) and notifies them of state changes. This is the logic behind Event Listeners in the DOM, and libraries like RxJS or Redux."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Module Pattern (IIFE)",
+            "code": "const Calculator = (function() {\n  let result = 0;\n  \n  return {\n    add: function(x) {\n      result += x;\n    },\n    getResult: function() {\n      return result;\n    }\n  };\n})();\n\nCalculator.add(5);\nconsole.log(Calculator.getResult()); // 5\n// console.log(Calculator.result); // undefined (private)",
+            "explanation": "We use an IIFE to wrap private variables. Only the returned object is accessible from the outside."
+        },
+        {
+            "title": "Observer Pattern (Basic)",
+            "code": "class Subject {\n  constructor() {\n    this.observers = [];\n  }\n  subscribe(fn) {\n    this.observers.push(fn);\n  }\n  notify(data) {\n    this.observers.forEach(fn => fn(data));\n  }\n}\n\nconst subject = new Subject();\nsubject.subscribe(data => console.log('Observer 1:', data));\nsubject.subscribe(data => console.log('Observer 2:', data));\n\nsubject.notify('Hello World!');",
+            "explanation": "When 'notify' is called, all subscribed functions are executed. This decouples event sources from event handlers."
+        }
+    ],
+    "keyTakeaways": [
+        "Design patterns are reusable solutions to common problems.",
+        "Module Pattern is key for encapsulation and organization.",
+        "Singleton ensures a single instance (good for global services).",
+        "Observer Pattern drives event-driven programming (clicks, state changes).",
+        "Factory Pattern helps create objects without specifying exact classes."
+    ]
+}

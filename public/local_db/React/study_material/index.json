@@ -1,0 +1,21 @@
+{
+    "language": "React",
+    "categories": [
+        {
+            "id": "basics",
+            "title": "React Fundamentals",
+            "difficulty": "easy",
+            "color": "#61DAFB",
+            "icon": "⚛️",
+            "topics": [
+                {
+                    "id": "react-intro",
+                    "title": "React Basics",
+                    "file": "basics/react-intro.json",
+                    "estimatedTime": "15 min",
+                    "difficulty": "easy"
+                }
+            ]
+        }
+    ]
+}

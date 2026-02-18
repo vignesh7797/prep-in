@@ -1,0 +1,122 @@
+[
+  {
+    "id": "js_53",
+    "question": "Guess the outputs of the following codes (Code 1, 2, 3)",
+    "answer": "Code 1 outputs `2` then `12`. Code 2 outputs `3` three times. Code 3 outputs `2`, `4`, `3`, then `1`.",
+    "codeSnippet": "// See source for full code blocks related to setTimeout, closures, and scoping.",
+    "explanation": "Code 2 outputs 3 because `var` has function scope and the loop completes before timeouts run. Code 3 demonstrates event loop ordering.",
+    "difficulty": "Senior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_54",
+    "question": "Guess the outputs of the following code (Object keys)",
+    "answer": "Code 1: `{name: \"Akki\"}`. Code 2: Coercion results. Code 3: `true`, `false`.",
+    "codeSnippet": "x[y] = {name:\"Vivek\"}; // y converts to \"[object Object]\"\nx[z] = {name:\"Akki\"}; // z also converts to \"[object Object]\", overwriting x[y]",
+    "explanation": "Object keys are strings. Objects used as keys are stringified to `\"[object Object]\"`.",
+    "difficulty": "Senior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_55",
+    "question": "Guess the output of the following code (IIFE and hoisting)",
+    "answer": "Output is `NaN`.",
+    "codeSnippet": "(function random(){\n  var x;\n  x++; // undefined++ is NaN\n  console.log(x);\n  var x = 21;\n})();",
+    "explanation": "Variable `x` is hoisted within the function but not initialized, so it is `undefined`. `undefined++` is `NaN`.",
+    "difficulty": "Senior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_56",
+    "question": "Guess the outputs of the following code (this context)",
+    "answer": "Code 1: `undefined`, `42`. Code 2: global, b, global. Code 3: \"Vivek\", undefined, \"Vivek\".",
+    "codeSnippet": "let getPower = hero.getPower;\ngetPower(); // called globally\ngetPower.apply(hero2); // called with hero2",
+    "explanation": "Demonstrates losing `this` context when assigning methods to variables and arrow function `this` behavior.",
+    "difficulty": "Senior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_57",
+    "question": "Guess the outputs / Modify code (Closures and optimizations)",
+    "answer": "Code 1: `45`. Code 2 requires caching the array. Code 3 requires `let` or IIFE to fix the loop.",
+    "codeSnippet": "// Code 3 Fix\nfor(let i = 0; i < 2; i++) { setTimeout(()=> console.log(i), 1000); }",
+    "explanation": "Code 1: Inner function accesses closure variable. Code 2: Memoization needed. Code 3: `let` creates block scope for `i`.",
+    "difficulty": "Senior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_58",
+    "question": "Write a function that performs binary search on a sorted array.",
+    "answer": "Recursive or iterative implementation of binary search.",
+    "codeSnippet": "function binarySearch(arr, val, start, end) {\n  if (start > end) return -1;\n  let mid = Math.floor((start + end) / 2);\n  if (arr[mid] === val) return mid;\n  if (arr[mid] > val) return binarySearch(arr, val, start, mid - 1);\n  return binarySearch(arr, val, mid + 1, end);\n}",
+    "explanation": "Binary search divides the search interval in half repeatedly. Requires sorted array.",
+    "difficulty": "Senior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_59",
+    "question": "Implement a function that returns an updated array with r right rotations on an array of integers a.",
+    "answer": "Function that pops elements from end and unshifts to front `r` times.",
+    "codeSnippet": "function rotateRight(arr, rotations) {\n  if (rotations == 0) return arr;\n  for(let i = 0; i < rotations; i++) {\n    let element = arr.pop();\n    arr.unshift(element);\n  }\n  return arr;\n}",
+    "explanation": "Uses array methods `pop()` and `unshift()`.",
+    "difficulty": "Senior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_60",
+    "question": "Write the code for dynamically inserting new components.",
+    "answer": "Using `document.createElement`, `createTextNode`, and `appendChild`.",
+    "codeSnippet": "function addNode() {\n  var newP = document.createElement(\"p\");\n  var text = document.createTextNode(\"This is other node\");\n  newP.appendChild(text);\n  document.getElementById(\"parent1\").appendChild(newP);\n}",
+    "explanation": "Standard DOM manipulation.",
+    "difficulty": "Senior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_61",
+    "question": "Write the code given If two strings are anagrams of one another, then return true.",
+    "answer": "Function converts strings to lowercase, splits, sorts, joins, and compares.",
+    "codeSnippet": "function isAnagram(one, two) {\n  var a = one.toLowerCase().split(\"\").sort().join(\"\");\n  var b = two.toLowerCase().split(\"\").sort().join(\"\");\n  return a === b;\n}",
+    "explanation": "Sorting characters is a common way to check for anagrams.",
+    "difficulty": "Senior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_62",
+    "question": "Write the code to find the vowels",
+    "answer": "Function loops through string and checks if char is in vowels array.",
+    "codeSnippet": "const findVowels = str => {\n  let count = 0;\n  const vowels = ['a', 'e', 'i', 'o', 'u'];\n  for(let char of str.toLowerCase()) {\n    if(vowels.includes(char)) count++;\n  }\n  return count;\n}",
+    "explanation": "Iterates characters and uses `includes`.",
+    "difficulty": "Senior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_63",
+    "question": "In JavaScript, how do you turn an Object into an Array []?",
+    "answer": "Using `Object.keys()`, `Object.values()`, or `Object.entries()`.",
+    "codeSnippet": "let obj = { id: \"1\", name: \"user\" };\nconsole.log(Object.keys(obj)); // [\"id\", \"name\"]\nconsole.log(Object.values(obj)); // [\"1\", \"user\"]\nconsole.log(Object.entries(obj)); // [[\"id\",\"1\"], [\"name\",\"user\"]]",
+    "explanation": "Each method extracts different parts of the object (keys, values, or pairs).",
+    "difficulty": "Senior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_64",
+    "question": "What is the output of the following code? (Loop with setTimeout)",
+    "answer": "Output: `1, 2, 3...10` (for `let` loop) then `undefined` 10 times (for `var` loop).",
+    "codeSnippet": "for (let i = 0; i < 10; i++) { setTimeout(() => console.log(b[i]), 1000); } // works\nfor (var i = 0; i < 10; i++) { setTimeout(() => console.log(b[i]), 1000); } // fails (i is 10)",
+    "explanation": "`let` creates a new scope per iteration. `var` shares the scope, so `i` is 10 when timeouts execute (accessing `b[10]` which is undefined).",
+    "difficulty": "Senior",
+    "type": "code",
+    "category": "JavaScript"
+  }
+]

@@ -1,0 +1,39 @@
+{
+    "id": "functions",
+    "title": "Functions & Scope",
+    "difficulty": "easy",
+    "estimatedTime": "15 min",
+    "theory": [
+        {
+            "heading": "Function Declaration vs Expression",
+            "text": "Functions in JavaScript can be defined in multiple ways. A Function Declaration (`function name() {}`) is hoisted, meaning it can be called before it's defined. A Function Expression (`const name = function() {}`) is not hoisted. Arrow Functions (`const name = () => {}`) provide a concise syntax and lexically bind the `this` value."
+        },
+        {
+            "heading": "Scope (Global, Function, Block)",
+            "text": "Scope determines the accessibility of variables. Global scope is accessible everywhere. Function scope (created by `var`) restricts variables to the function. Block scope (created by `let` and `const`) restricts variables to the block `{}` they are defined in. ES6 introduced block scoping, which is safer and preferred."
+        },
+        {
+            "heading": "Parameters & Default Values",
+            "text": "Functions accept parameters. ES6 allows default parameter values (`function(a = 1) {}`), which are used if the argument is `undefined`. You can also use the Rest Parameter (`...args`) to accept an indefinite number of arguments as an array."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Arrow Functions & 'this'",
+            "code": "const obj = {\n  val: 10,\n  regular: function() {\n    console.log(this.val); // 10\n  },\n  arrow: () => {\n    console.log(this.val); // undefined (or window.val)\n  }\n};\n\nobj.regular();\nobj.arrow();",
+            "explanation": "Arrow functions do not have their own 'this'. They inherit 'this' from the parent scope (lexical scoping), which is often desired in callbacks."
+        },
+        {
+            "title": "Default Params & Rest",
+            "code": "function greet(name = 'Guest', ...titles) {\n  console.log(`Hello ${name}, ${titles.join(', ')}`);\n}\n\ngreet('Alice', 'Dr.', 'Professor');\n// Output: Hello Alice, Dr., Professor",
+            "explanation": "Default parameters handle missing arguments gracefully. Rest parameters gather remaining arguments into an array."
+        }
+    ],
+    "keyTakeaways": [
+        "Use Arrow Functions for concise syntax and lexical 'this' behavior.",
+        "Prefer 'let' and 'const' for block scoping to avoid hoisting issues.",
+        "Understand the difference between Function Declarations (hoisted) and Expressions (not hoisted).",
+        "Use Default Parameters to handle undefined arguments.",
+        "Scope determines where variables are available; keep variables as local as possible."
+    ]
+}

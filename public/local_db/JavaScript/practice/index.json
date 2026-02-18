@@ -1,0 +1,26 @@
+{
+  "category": "JavaScript",
+  "practice_sets": [
+    {
+      "id": "js-basic",
+      "title": "JavaScript Fundamentals",
+      "file": "basic.json",
+      "difficulty": "Junior",
+      "count": 31
+    },
+    {
+      "id": "js-intermediate",
+      "title": "Modern JavaScript (ES6+)",
+      "file": "intermediate.json",
+      "difficulty": "Mid",
+      "count": 21
+    },
+    {
+      "id": "js-advanced",
+      "title": "Advanced Coding Challenges",
+      "file": "advanced.json",
+      "difficulty": "Senior",
+      "count": 12
+    }
+  ]
+}

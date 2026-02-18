@@ -1,0 +1,49 @@
+{
+    "id": "attributes",
+    "title": "HTML Attributes",
+    "difficulty": "easy",
+    "estimatedTime": "10 min",
+    "theory": [
+        {
+            "heading": "What are Attributes?",
+            "text": "HTML attributes provide additional information about elements. They are always specified in the opening tag and usually come in name/value pairs like name='value'. Attributes modify the behavior or appearance of elements and are essential for creating interactive and accessible web pages."
+        },
+        {
+            "heading": "Core Attributes",
+            "text": "The most commonly used attributes work on almost all HTML elements: id (unique identifier), class (for CSS styling and JavaScript), title (tooltip text), and style (inline CSS). The id must be unique within a page, while class can be reused on multiple elements."
+        },
+        {
+            "heading": "Global Attributes",
+            "text": "Global attributes can be used on any HTML element. These include data-* attributes for storing custom data, lang for specifying language, dir for text direction (ltr or rtl), hidden to hide elements, and contenteditable to make elements editable."
+        },
+        {
+            "heading": "Boolean Attributes",
+            "text": "Some attributes are boolean, meaning their presence indicates true and their absence indicates false. Examples include disabled, readonly, required, and checked. In HTML5, you can write them without a value: <input required> or with the attribute name as the value: <input required='required'>."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Core Attributes",
+            "code": "<div id=\"header\" class=\"container main-header\" title=\"Page Header\">\n  <h1>Welcome</h1>\n</div>\n\n<p class=\"intro highlight\" style=\"color: blue; font-size: 18px;\">\n  This paragraph has multiple classes and inline styles.\n</p>\n\n<button id=\"submit-btn\" class=\"btn btn-primary\">\n  Submit\n</button>",
+            "explanation": "The id attribute uniquely identifies elements, class allows multiple CSS classes (space-separated), title shows tooltips on hover, and style applies inline CSS (though external stylesheets are preferred)."
+        },
+        {
+            "title": "Data Attributes",
+            "code": "<article \n  data-post-id=\"12345\" \n  data-author=\"John Doe\"\n  data-published=\"2026-02-17\">\n  <h2>Article Title</h2>\n  <p>Article content...</p>\n</article>\n\n<script>\n  const article = document.querySelector('article');\n  console.log(article.dataset.postId); // \"12345\"\n  console.log(article.dataset.author); // \"John Doe\"\n</script>",
+            "explanation": "Data attributes (data-*) store custom data on elements. They're accessible via JavaScript using the dataset property. Use them to attach metadata without affecting the visual presentation."
+        },
+        {
+            "title": "Boolean and Accessibility Attributes",
+            "code": "<input type=\"text\" required placeholder=\"Enter name\">\n\n<input type=\"checkbox\" checked>\n\n<button disabled>Cannot Click</button>\n\n<textarea readonly>Cannot edit this text</textarea>\n\n<div lang=\"es\" dir=\"ltr\">\n  Contenido en español\n</div>\n\n<input type=\"email\" aria-label=\"Email address\" aria-required=\"true\">",
+            "explanation": "Boolean attributes like required, checked, disabled, and readonly don't need values. The lang attribute specifies language, dir sets text direction, and aria-* attributes improve accessibility for screen readers."
+        }
+    ],
+    "keyTakeaways": [
+        "Attributes provide additional information about HTML elements",
+        "id must be unique per page, class can be reused",
+        "Use data-* attributes to store custom data on elements",
+        "Boolean attributes (required, disabled, checked) don't need values",
+        "Global attributes like lang and dir work on any element",
+        "ARIA attributes improve accessibility for assistive technologies"
+    ]
+}

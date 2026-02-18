@@ -1,0 +1,54 @@
+{
+    "id": "images-media",
+    "title": "Images & Media",
+    "difficulty": "medium",
+    "estimatedTime": "12 min",
+    "theory": [
+        {
+            "heading": "Images in HTML",
+            "text": "The <img> tag embeds images in web pages. It's a self-closing tag with required attributes: src (image source URL) and alt (alternative text for accessibility and SEO). The alt text is displayed if the image fails to load and is read by screen readers for visually impaired users. Always provide meaningful alt text."
+        },
+        {
+            "heading": "Responsive Images",
+            "text": "Modern web development requires responsive images that adapt to different screen sizes. Use the srcset attribute to provide multiple image versions for different resolutions, and the sizes attribute to specify how much space the image takes at different viewport widths. The <picture> element offers even more control with media queries."
+        },
+        {
+            "heading": "Audio and Video",
+            "text": "HTML5 introduced native <audio> and <video> elements, eliminating the need for Flash. Both support multiple source formats for browser compatibility, controls for playback, autoplay, loop, and muted attributes. Always provide fallback content for browsers that don't support these elements."
+        },
+        {
+            "heading": "Figure and Caption",
+            "text": "The <figure> element represents self-contained content like images, diagrams, or code listings, often with a <figcaption> providing a caption. This semantic grouping improves document structure and accessibility, making it clear that the caption belongs to the image."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Basic Image with Attributes",
+            "code": "<img \n  src=\"photo.jpg\" \n  alt=\"A beautiful sunset over the ocean\"\n  width=\"800\"\n  height=\"600\"\n  loading=\"lazy\">\n\n<!-- Image with link -->\n<a href=\"full-size.jpg\">\n  <img src=\"thumbnail.jpg\" alt=\"Click for full size\">\n</a>",
+            "explanation": "The src and alt attributes are required. Width and height prevent layout shift during loading. The loading='lazy' attribute defers loading off-screen images, improving performance. Wrapping in <a> makes images clickable."
+        },
+        {
+            "title": "Responsive Images",
+            "code": "<!-- Using srcset for different resolutions -->\n<img \n  src=\"image-800.jpg\"\n  srcset=\"image-400.jpg 400w,\n          image-800.jpg 800w,\n          image-1200.jpg 1200w\"\n  sizes=\"(max-width: 600px) 400px,\n         (max-width: 1000px) 800px,\n         1200px\"\n  alt=\"Responsive image\">\n\n<!-- Using picture for art direction -->\n<picture>\n  <source media=\"(min-width: 800px)\" srcset=\"wide.jpg\">\n  <source media=\"(min-width: 400px)\" srcset=\"medium.jpg\">\n  <img src=\"narrow.jpg\" alt=\"Adaptive image\">\n</picture>",
+            "explanation": "The srcset attribute provides multiple image versions, and sizes tells the browser which to use based on viewport width. The <picture> element allows different images for different screen sizes (art direction)."
+        },
+        {
+            "title": "Audio and Video Elements",
+            "code": "<!-- Audio player -->\n<audio controls>\n  <source src=\"audio.mp3\" type=\"audio/mpeg\">\n  <source src=\"audio.ogg\" type=\"audio/ogg\">\n  Your browser doesn't support audio.\n</audio>\n\n<!-- Video player -->\n<video width=\"640\" height=\"360\" controls poster=\"thumbnail.jpg\">\n  <source src=\"video.mp4\" type=\"video/mp4\">\n  <source src=\"video.webm\" type=\"video/webm\">\n  <track src=\"subtitles.vtt\" kind=\"subtitles\" srclang=\"en\" label=\"English\">\n  Your browser doesn't support video.\n</video>",
+            "explanation": "The controls attribute adds play/pause buttons. Multiple <source> elements provide format fallbacks. The poster attribute shows a thumbnail before video plays. The <track> element adds subtitles or captions for accessibility."
+        },
+        {
+            "title": "Figure with Caption",
+            "code": "<figure>\n  <img src=\"chart.png\" alt=\"Sales growth chart\">\n  <figcaption>\n    Figure 1: Annual sales growth from 2020-2026\n  </figcaption>\n</figure>\n\n<figure>\n  <pre><code>\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}\n  </code></pre>\n  <figcaption>Example 1: Basic greeting function</figcaption>\n</figure>",
+            "explanation": "The <figure> element groups content with its caption. Use <figcaption> to provide a description or title. This works for images, code snippets, diagrams, or any self-contained content that needs a caption."
+        }
+    ],
+    "keyTakeaways": [
+        "Always provide meaningful alt text for images (required for accessibility)",
+        "Use srcset and sizes for responsive images on different devices",
+        "The <picture> element allows art direction with media queries",
+        "HTML5 <audio> and <video> elements support native media playback",
+        "Provide multiple source formats for browser compatibility",
+        "Use <figure> and <figcaption> to group images with captions"
+    ]
+}

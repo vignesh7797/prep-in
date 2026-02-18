@@ -1,0 +1,49 @@
+{
+    "id": "html5-apis",
+    "title": "HTML5 APIs & Storage",
+    "difficulty": "hard",
+    "estimatedTime": "20 min",
+    "theory": [
+        {
+            "heading": "Web Storage API",
+            "text": "HTML5 introduced two storage mechanisms: localStorage (persistent, survives browser restart) and sessionStorage (temporary, cleared when tab closes). Both store key-value pairs as strings with a 5-10MB limit per origin. Use localStorage for user preferences, sessionStorage for temporary data like form drafts."
+        },
+        {
+            "heading": "Geolocation API",
+            "text": "The Geolocation API allows websites to request the user's location (with permission). It provides latitude, longitude, accuracy, and optionally altitude and speed. This enables location-based features like maps, local search, and weather. Always handle permission denial gracefully."
+        },
+        {
+            "heading": "Drag and Drop API",
+            "text": "HTML5's Drag and Drop API enables dragging elements and dropping them in designated zones. Set draggable='true' on elements, handle dragstart/dragover/drop events, and use dataTransfer to pass data. This creates intuitive interfaces for file uploads, reordering lists, or organizing content."
+        },
+        {
+            "heading": "Web Workers",
+            "text": "Web Workers run JavaScript in background threads, preventing heavy computations from blocking the UI. They can't access the DOM but can perform calculations, process data, or make network requests. Communication happens via postMessage. Use workers for intensive tasks like image processing or data parsing."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "LocalStorage and SessionStorage",
+            "code": "// Save data\nlocalStorage.setItem('username', 'JohnDoe');\nlocalStorage.setItem('theme', 'dark');\n\n// Retrieve data\nconst username = localStorage.getItem('username');\nconst theme = localStorage.getItem('theme');\n\n// Save objects (must stringify)\nconst user = { name: 'John', age: 30 };\nlocalStorage.setItem('user', JSON.stringify(user));\n\n// Retrieve and parse objects\nconst savedUser = JSON.parse(localStorage.getItem('user'));\n\n// Remove item\nlocalStorage.removeItem('username');\n\n// Clear all\nlocalStorage.clear();\n\n// SessionStorage (same API, different lifetime)\nsessionStorage.setItem('tempData', 'value');",
+            "explanation": "localStorage persists data across browser sessions, sessionStorage clears when the tab closes. Both use the same API. Store only strings - use JSON.stringify/parse for objects. Check for null when retrieving (key might not exist)."
+        },
+        {
+            "title": "Geolocation API",
+            "code": "// Check if geolocation is supported\nif ('geolocation' in navigator) {\n  // Request location (user must grant permission)\n  navigator.geolocation.getCurrentPosition(\n    // Success callback\n    (position) => {\n      const lat = position.coords.latitude;\n      const lon = position.coords.longitude;\n      const accuracy = position.coords.accuracy;\n      \n      console.log(`Location: ${lat}, ${lon}`);\n      console.log(`Accuracy: ${accuracy} meters`);\n    },\n    // Error callback\n    (error) => {\n      console.error('Error:', error.message);\n    },\n    // Options\n    {\n      enableHighAccuracy: true,\n      timeout: 5000,\n      maximumAge: 0\n    }\n  );\n} else {\n  console.log('Geolocation not supported');\n}",
+            "explanation": "The Geolocation API requires user permission. getCurrentPosition() is async with success/error callbacks. Options: enableHighAccuracy uses GPS (slower, more accurate), timeout sets max wait time, maximumAge allows cached positions."
+        },
+        {
+            "title": "Drag and Drop",
+            "code": "<div id=\"drag-item\" draggable=\"true\">\n  Drag me!\n</div>\n\n<div id=\"drop-zone\" style=\"border: 2px dashed #ccc; padding: 20px;\">\n  Drop here\n</div>\n\n<script>\nconst dragItem = document.getElementById('drag-item');\nconst dropZone = document.getElementById('drop-zone');\n\n// Drag start - set data\ndragItem.addEventListener('dragstart', (e) => {\n  e.dataTransfer.setData('text/plain', e.target.id);\n  e.dataTransfer.effectAllowed = 'move';\n});\n\n// Drag over - allow drop\ndropZone.addEventListener('dragover', (e) => {\n  e.preventDefault(); // Required to allow drop\n  e.dataTransfer.dropEffect = 'move';\n});\n\n// Drop - handle the drop\ndropZone.addEventListener('drop', (e) => {\n  e.preventDefault();\n  const id = e.dataTransfer.getData('text/plain');\n  const element = document.getElementById(id);\n  dropZone.appendChild(element);\n});\n</script>",
+            "explanation": "Set draggable='true' to make elements draggable. Use dataTransfer to pass data between drag and drop. preventDefault() in dragover is required to allow dropping. The drop event receives the data and handles the action."
+        }
+    ],
+    "keyTakeaways": [
+        "localStorage persists data, sessionStorage clears when tab closes",
+        "Always JSON.stringify objects before storing, JSON.parse when retrieving",
+        "Geolocation requires user permission - handle denial gracefully",
+        "Drag and Drop requires preventDefault() in dragover to allow drops",
+        "Web Workers run JavaScript in background threads without blocking UI",
+        "Check for API support before using: 'geolocation' in navigator"
+    ]
+}

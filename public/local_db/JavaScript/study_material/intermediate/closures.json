@@ -1,0 +1,43 @@
+{
+    "id": "closures",
+    "title": "Closures",
+    "difficulty": "medium",
+    "estimatedTime": "15 min",
+    "theory": [
+        {
+            "heading": "What is a Closure?",
+            "text": "A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment). In other words, a closure gives you access to an outer function's scope from an inner function. In JavaScript, closures are created every time a function is created, at function creation time."
+        },
+        {
+            "heading": "Lexical Scoping",
+            "text": "To understand closures, you must first understand lexical scoping. Lexical scoping means that the accessibility of variables is determined by the position of the variables within the nested function scopes of the source code. Inner functions have access to the variables of their outer functions."
+        },
+        {
+            "heading": "Practical Uses",
+            "text": "Closures are useful because they let you associate some data (the lexical environment) with a function that operates on that data. This has obvious parallels to object-oriented programming, where objects allow us to associate data (the object's properties) with one or more methods. Consequently, you can use a closure anywhere that you might normally use an object with only a single method."
+        },
+        {
+            "heading": "Emulating Private Methods",
+            "text": "Languages such as Java provide the ability to declare methods private, meaning that they can only be called by other methods in the same class. JavaScript does not provide a native way of doing this, but it is possible to emulate private methods using closures. Private methods aren't just useful for restricting access to code: they also provide a powerful way of managing your global namespace."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Basic Closure Example",
+            "code": "function makeFunc() {\n  const name = 'Mozilla';\n  function displayName() {\n    console.log(name);\n  }\n  return displayName;\n}\n\nconst myFunc = makeFunc();\nmyFunc(); // stops execution context of makeFunc from being destroyed",
+            "explanation": "Even though makeFunc() has finished executing, myFunc() still has access to the 'name' variable from makeFunc's scope. This is a closure in action."
+        },
+        {
+            "title": "Data Privacy / Encapsulation",
+            "code": "function createCounter() {\n  let count = 0;\n  return {\n    increment: function() {\n      count++;\n      return count;\n    },\n    decrement: function() {\n      count--;\n      return count;\n    },\n    getCount: function() {\n      return count;\n    }\n  };\n}\n\nconst counter = createCounter();\nconsole.log(counter.getCount()); // 0\nconsole.log(counter.increment()); // 1\nconsole.log(counter.increment()); // 2\n// console.log(counter.count); // undefined (cannot access directly)",
+            "explanation": "The 'count' variable is private to the createCounter function scope. It can only be modified or accessed through the returned methods, effectively encapsulating the state."
+        }
+    ],
+    "keyTakeaways": [
+        "A closure is a function having access to the parent scope, even after the parent function has closed.",
+        "Closures are created every time a function is created, at function creation time.",
+        "Common uses include data privacy, function factories, and event handlers.",
+        "Understanding closures is essential for mastering asynchronous JavaScript and functional programming patterns.",
+        "Be mindful of memory usage, as closures keep variables in memory as long as the closure exists."
+    ]
+}

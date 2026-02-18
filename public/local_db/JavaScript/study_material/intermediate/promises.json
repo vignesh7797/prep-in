@@ -1,0 +1,39 @@
+{
+    "id": "promises",
+    "title": "Promises & Async/Await",
+    "difficulty": "medium",
+    "estimatedTime": "20 min",
+    "theory": [
+        {
+            "heading": "The Promise Object",
+            "text": "A Promise represents the eventual completion (or failure) of an asynchronous operation. It is in one of three states: pending, fulfilled, or rejected. Promises help avoid 'Callback Hell' by allowing us to chain asynchronous operations using `.then()` and `.catch()`."
+        },
+        {
+            "heading": "Async / Await",
+            "text": "Introduced in ES2017, `async` and `await` are syntactic sugar over Promises. An `async` function always returns a Promise. `await` pauses the execution of the async function until the Promise is resolved. This makes asynchronous code look and behave a bit more like synchronous code, making it easier to read and debug."
+        },
+        {
+            "heading": "Error Handling",
+            "text": "With Promises, we use `.catch()` to handle errors. With async/await, we use standard `try...catch` blocks. Properly handling errors is crucial in asynchronous flows to prevent unhandled promise rejections."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Promise Chaining vs Async/Await",
+            "code": "function fetchData() {\n  return new Promise(resolve => setTimeout(() => resolve('Data'), 1000));\n}\n\n// Promise Chain\nfetchData()\n  .then(data => console.log('Promise:', data))\n  .catch(err => console.error(err));\n\n// Async/Await\nasync function getData() {\n  try {\n    const data = await fetchData();\n    console.log('Async:', data);\n  } catch (err) {\n    console.error(err);\n  }\n}\ngetData();",
+            "explanation": "Async/await provides a cleaner, more readable syntax for handling asynchronous operations compared to chaining .then() callbacks."
+        },
+        {
+            "title": "Promise.all",
+            "code": "const p1 = Promise.resolve(3);\nconst p2 = 42;\nconst p3 = new Promise((resolve, reject) => {\n  setTimeout(resolve, 100, 'foo');\n});\n\nPromise.all([p1, p2, p3]).then((values) => {\n  console.log(values);\n});\n// Output: [3, 42, \"foo\"]",
+            "explanation": "Promise.all() runs multiple promises in parallel and waits for all of them to resolve. If any reject, Promise.all() rejects immediately."
+        }
+    ],
+    "keyTakeaways": [
+        "Promises manage async operations: Pending -> Fulfilled or Rejected.",
+        "`async/await` is cleaner syntactic sugar for working with Promises.",
+        "Always use `try...catch` with `await` to handle potential errors.",
+        "Use `Promise.all()` to run independent async tasks in parallel for better performance.",
+        "An `async` function always returns a Promise, even if you return a simple value."
+    ]
+}

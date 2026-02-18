@@ -1,0 +1,49 @@
+{
+    "id": "formatting",
+    "title": "Text Formatting",
+    "difficulty": "easy",
+    "estimatedTime": "8 min",
+    "theory": [
+        {
+            "heading": "Physical vs Semantic Tags",
+            "text": "HTML provides two types of formatting tags: physical tags that define how text looks (like <b> for bold), and semantic tags that define what text means (like <strong> for important text). Modern HTML prefers semantic tags because they provide meaning to both browsers and assistive technologies, improving accessibility and SEO."
+        },
+        {
+            "heading": "Text Emphasis",
+            "text": "Use <strong> for important text (typically rendered bold) and <em> for emphasized text (typically rendered italic). These are semantic tags that convey meaning. The older <b> and <i> tags are physical tags that only affect appearance without conveying importance."
+        },
+        {
+            "heading": "Special Formatting",
+            "text": "HTML provides tags for specific types of content: <code> for inline code, <pre> for preformatted text blocks, <mark> for highlighted text, <small> for fine print, <del> for deleted text, and <ins> for inserted text. Each tag has a specific semantic meaning."
+        },
+        {
+            "heading": "Quotations and Citations",
+            "text": "Use <blockquote> for long quotations (block-level), <q> for short inline quotations, <cite> for citing creative works, and <abbr> for abbreviations. These tags help structure content meaningfully and can be styled with CSS."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Semantic Text Formatting",
+            "code": "<p>This is <strong>very important</strong> information.</p>\n\n<p>This text is <em>emphasized</em> for clarity.</p>\n\n<p>Use <mark>highlighting</mark> to draw attention.</p>\n\n<p><small>Fine print or legal disclaimer text.</small></p>\n\n<p>Price: <del>$100</del> <ins>$79.99</ins></p>",
+            "explanation": "Semantic tags convey meaning: <strong> for importance, <em> for emphasis, <mark> for highlighting, <small> for fine print, <del> for deletions, and <ins> for insertions. These help screen readers and search engines understand content."
+        },
+        {
+            "title": "Code and Technical Content",
+            "code": "<p>Use the <code>console.log()</code> function to debug.</p>\n\n<pre><code>\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}\n</code></pre>\n\n<p>The <var>x</var> variable stores the result.</p>\n\n<p>Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to copy.</p>\n\n<p><samp>Error: File not found</samp></p>",
+            "explanation": "Use <code> for inline code, <pre><code> for code blocks, <var> for variables, <kbd> for keyboard input, and <samp> for sample output. These tags help distinguish technical content from regular text."
+        },
+        {
+            "title": "Quotations and References",
+            "code": "<blockquote cite=\"https://example.com/article\">\n  <p>This is a long quotation that spans multiple lines.\n  It's displayed as a block-level element.</p>\n  <footer>— <cite>Author Name</cite></footer>\n</blockquote>\n\n<p>He said, <q>This is a short inline quote.</q></p>\n\n<p>Read <cite>The Great Gatsby</cite> by F. Scott Fitzgerald.</p>\n\n<p>The <abbr title=\"World Wide Web\">WWW</abbr> was invented in 1989.</p>",
+            "explanation": "Use <blockquote> for long quotes with optional cite attribute, <q> for short inline quotes, <cite> for work titles, and <abbr> with title attribute for abbreviations. These improve semantic structure."
+        }
+    ],
+    "keyTakeaways": [
+        "Prefer semantic tags (<strong>, <em>) over physical tags (<b>, <i>)",
+        "Use <code> for inline code and <pre><code> for code blocks",
+        "Use <mark> for highlighting, <del> for deletions, <ins> for insertions",
+        "Use <blockquote> for long quotes, <q> for short inline quotes",
+        "Use <abbr> with title attribute to define abbreviations",
+        "Semantic tags improve accessibility and SEO"
+    ]
+}

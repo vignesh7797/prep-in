@@ -1,0 +1,15 @@
+{
+    "language": "React",
+    "practice_sets": [
+        {
+            "level": "basic",
+            "file": "basic.json",
+            "count": 12
+        },
+        {
+            "level": "intermediate",
+            "file": "intermediate.json",
+            "count": 10
+        }
+    ]
+}

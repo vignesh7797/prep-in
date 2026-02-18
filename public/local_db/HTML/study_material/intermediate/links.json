@@ -1,0 +1,49 @@
+{
+    "id": "links",
+    "title": "Links & Navigation",
+    "difficulty": "medium",
+    "estimatedTime": "8 min",
+    "theory": [
+        {
+            "heading": "Anchor Tags",
+            "text": "The <a> (anchor) tag creates hyperlinks using the href attribute. Links can point to external websites, other pages on your site, specific sections within a page (using IDs), email addresses (mailto:), or phone numbers (tel:). Links are the foundation of web navigation and what makes the web 'hyper'."
+        },
+        {
+            "heading": "Link Targets",
+            "text": "The target attribute controls where the linked document opens: _self (same window, default), _blank (new tab/window), _parent (parent frame), or _top (full window). When using target='_blank', always add rel='noopener noreferrer' for security to prevent the new page from accessing your window object."
+        },
+        {
+            "heading": "Internal Navigation",
+            "text": "Links can navigate to specific sections within the same page using fragment identifiers (IDs). Create an anchor point with id='section-name' on any element, then link to it with href='#section-name'. This is perfect for table of contents, back-to-top links, or single-page applications."
+        },
+        {
+            "heading": "Link States and Accessibility",
+            "text": "Links have CSS pseudo-classes for different states: :link (unvisited), :visited (visited), :hover (mouse over), :active (being clicked), and :focus (keyboard focus). Always ensure links are keyboard accessible and have sufficient color contrast. Use descriptive link text instead of 'click here'."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Basic Links",
+            "code": "<!-- External link -->\n<a href=\"https://example.com\">Visit Example</a>\n\n<!-- Internal link -->\n<a href=\"/about.html\">About Us</a>\n\n<!-- Email link -->\n<a href=\"mailto:contact@example.com\">Email Us</a>\n\n<!-- Phone link -->\n<a href=\"tel:+1234567890\">Call Us</a>\n\n<!-- Download link -->\n<a href=\"document.pdf\" download>Download PDF</a>",
+            "explanation": "The href attribute specifies the destination. Use https:// for external links, relative paths for internal links, mailto: for emails, tel: for phone numbers. The download attribute prompts download instead of navigation."
+        },
+        {
+            "title": "Link Targets and Security",
+            "code": "<!-- Open in new tab (with security) -->\n<a href=\"https://external-site.com\" \n   target=\"_blank\" \n   rel=\"noopener noreferrer\">\n  External Site\n</a>\n\n<!-- Open in same tab (default) -->\n<a href=\"/page.html\" target=\"_self\">Same Tab</a>\n\n<!-- Link with title tooltip -->\n<a href=\"/help.html\" title=\"Get help and support\">\n  Help\n</a>",
+            "explanation": "target='_blank' opens links in new tabs. Always add rel='noopener noreferrer' for security - it prevents the new page from accessing window.opener and improves privacy. The title attribute shows a tooltip on hover."
+        },
+        {
+            "title": "Internal Page Navigation",
+            "code": "<!-- Table of contents -->\n<nav>\n  <a href=\"#intro\">Introduction</a>\n  <a href=\"#features\">Features</a>\n  <a href=\"#contact\">Contact</a>\n</nav>\n\n<!-- Content sections -->\n<section id=\"intro\">\n  <h2>Introduction</h2>\n  <p>Content here...</p>\n</section>\n\n<section id=\"features\">\n  <h2>Features</h2>\n  <p>Content here...</p>\n</section>\n\n<section id=\"contact\">\n  <h2>Contact</h2>\n  <p>Content here...</p>\n</section>\n\n<!-- Back to top -->\n<a href=\"#top\">Back to Top</a>",
+            "explanation": "Use # followed by an element's id to link to that section. Clicking the link scrolls to that element. This is perfect for table of contents, skip links, or single-page navigation."
+        }
+    ],
+    "keyTakeaways": [
+        "Use <a> with href attribute to create links",
+        "Always add rel='noopener noreferrer' when using target='_blank'",
+        "Use mailto: for email links, tel: for phone links",
+        "Link to page sections using #id fragment identifiers",
+        "Use descriptive link text for accessibility (avoid 'click here')",
+        "The download attribute forces file download instead of navigation"
+    ]
+}

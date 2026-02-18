@@ -1,0 +1,21 @@
+{
+    "language": "CSS",
+    "categories": [
+        {
+            "id": "basics",
+            "title": "CSS Fundamentals",
+            "difficulty": "easy",
+            "color": "#1572B6",
+            "icon": "🎨",
+            "topics": [
+                {
+                    "id": "css-intro",
+                    "title": "CSS Basics",
+                    "file": "basics/css-intro.json",
+                    "estimatedTime": "10 min",
+                    "difficulty": "easy"
+                }
+            ]
+        }
+    ]
+}

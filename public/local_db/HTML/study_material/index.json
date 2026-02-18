@@ -1,0 +1,116 @@
+{
+    "language": "HTML",
+    "categories": [
+        {
+            "id": "basics",
+            "title": "HTML Basics",
+            "difficulty": "easy",
+            "color": "#FF6B6B",
+            "icon": "FileText",
+            "topics": [
+                {
+                    "id": "document-structure",
+                    "title": "HTML Document Structure",
+                    "file": "basics/document-structure.json",
+                    "estimatedTime": "10 min",
+                    "difficulty": "easy"
+                },
+                {
+                    "id": "basic-tags",
+                    "title": "Basic HTML Tags",
+                    "file": "basics/basic-tags.json",
+                    "estimatedTime": "12 min",
+                    "difficulty": "easy"
+                },
+                {
+                    "id": "attributes",
+                    "title": "HTML Attributes",
+                    "file": "basics/attributes.json",
+                    "estimatedTime": "10 min",
+                    "difficulty": "easy"
+                },
+                {
+                    "id": "formatting",
+                    "title": "Text Formatting",
+                    "file": "basics/formatting.json",
+                    "estimatedTime": "8 min",
+                    "difficulty": "easy"
+                }
+            ]
+        },
+        {
+            "id": "intermediate",
+            "title": "Forms & Media",
+            "difficulty": "medium",
+            "color": "#F59E0B",
+            "icon": "ClipboardList",
+            "topics": [
+                {
+                    "id": "forms",
+                    "title": "HTML Forms",
+                    "file": "intermediate/forms.json",
+                    "estimatedTime": "15 min",
+                    "difficulty": "medium"
+                },
+                {
+                    "id": "images-media",
+                    "title": "Images & Media",
+                    "file": "intermediate/images-media.json",
+                    "estimatedTime": "12 min",
+                    "difficulty": "medium"
+                },
+                {
+                    "id": "tables",
+                    "title": "Tables & Lists",
+                    "file": "intermediate/tables.json",
+                    "estimatedTime": "10 min",
+                    "difficulty": "medium"
+                },
+                {
+                    "id": "links",
+                    "title": "Links & Navigation",
+                    "file": "intermediate/links.json",
+                    "estimatedTime": "8 min",
+                    "difficulty": "medium"
+                }
+            ]
+        },
+        {
+            "id": "advanced",
+            "title": "HTML5 & Semantic",
+            "difficulty": "hard",
+            "color": "#8B5CF6",
+            "icon": "Rocket",
+            "topics": [
+                {
+                    "id": "semantic-html",
+                    "title": "Semantic HTML5 Elements",
+                    "file": "advanced/semantic-html.json",
+                    "estimatedTime": "15 min",
+                    "difficulty": "hard"
+                },
+                {
+                    "id": "html5-apis",
+                    "title": "HTML5 APIs & Storage",
+                    "file": "advanced/html5-apis.json",
+                    "estimatedTime": "20 min",
+                    "difficulty": "hard"
+                },
+                {
+                    "id": "canvas-svg",
+                    "title": "Canvas & SVG Graphics",
+                    "file": "advanced/canvas-svg.json",
+                    "estimatedTime": "18 min",
+                    "difficulty": "hard"
+                },
+                {
+                    "id": "accessibility",
+                    "title": "Accessibility & ARIA",
+                    "file": "advanced/accessibility.json",
+                    "estimatedTime": "15 min",
+                    "difficulty": "hard"
+                }
+            ]
+        }
+    ]
+}

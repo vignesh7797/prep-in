@@ -1,0 +1,84 @@
+[
+    {
+        "id": "html1",
+        "question": "What is the purpose of the DOCTYPE declaration?",
+        "answer": "DOCTYPE tells the browser which version of HTML the page is using and ensures the browser renders the page in standards mode.",
+        "explanation": "Without DOCTYPE, browsers may render in quirks mode, causing inconsistent behavior. HTML5 uses <!DOCTYPE html>.",
+        "difficulty": "Junior",
+        "type": "theory"
+    },
+    {
+        "id": "html2",
+        "question": "What is the difference between <div> and <span>?",
+        "answer": "<div> is a block-level element (takes full width, starts on new line). <span> is an inline element (only takes necessary width, doesn't break flow).",
+        "explanation": "Block elements stack vertically, inline elements flow horizontally within text.",
+        "difficulty": "Junior",
+        "type": "theory"
+    },
+    {
+        "id": "html3",
+        "question": "What are semantic HTML elements?",
+        "answer": "Semantic elements clearly describe their meaning to both browser and developer, like <header>, <nav>, <article>, <section>, <footer>.",
+        "explanation": "Semantic HTML improves accessibility, SEO, and code readability compared to generic <div> elements.",
+        "difficulty": "Junior",
+        "type": "theory"
+    },
+    {
+        "id": "html4",
+        "question": "What is the purpose of the 'alt' attribute in images?",
+        "answer": "The alt attribute provides alternative text for an image if it cannot be displayed. Essential for accessibility (screen readers) and SEO.",
+        "explanation": "Always include descriptive alt text for images. Leave it empty (alt='') for decorative images.",
+        "difficulty": "Junior",
+        "type": "theory"
+    },
+    {
+        "id": "html5",
+        "question": "What is the difference between <script>, <script async>, and <script defer>?",
+        "answer": "Normal <script> blocks HTML parsing. 'async' downloads in parallel and executes immediately. 'defer' downloads in parallel but executes after HTML parsing.",
+        "explanation": "Use defer for scripts that need DOM access. Use async for independent scripts like analytics.",
+        "difficulty": "Junior",
+        "type": "theory"
+    },
+    {
+        "id": "html6",
+        "question": "What are data attributes and how are they used?",
+        "answer": "Data attributes (data-*) store custom data on HTML elements. Accessed via JavaScript using dataset API: element.dataset.name",
+        "codeSnippet": "<button data-user-id=\"123\" data-action=\"delete\">Delete</button>\n\n// JavaScript\nconst btn = document.querySelector('button');\nconsole.log(btn.dataset.userId); // \"123\"",
+        "explanation": "Data attributes are useful for storing metadata without affecting styling or semantics.",
+        "difficulty": "Junior",
+        "type": "code"
+    },
+    {
+        "id": "html7",
+        "question": "What is the difference between <b> and <strong>, <i> and <em>?",
+        "answer": "<b> and <i> are presentational (visual only). <strong> and <em> are semantic (convey importance/emphasis), better for accessibility and SEO.",
+        "explanation": "Always prefer semantic tags (<strong>, <em>) over presentational ones (<b>, <i>).",
+        "difficulty": "Junior",
+        "type": "theory"
+    },
+    {
+        "id": "html8",
+        "question": "What is the purpose of the <meta> viewport tag?",
+        "answer": "The viewport meta tag controls how a webpage is displayed on mobile devices. Essential for responsive design.",
+        "codeSnippet": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+        "explanation": "Without this tag, mobile browsers render pages at desktop width and scale down.",
+        "difficulty": "Junior",
+        "type": "code"
+    },
+    {
+        "id": "html9",
+        "question": "What is the difference between <link> and <a>?",
+        "answer": "<link> defines relationships between documents (CSS, fonts) in <head>. <a> creates hyperlinks users can click.",
+        "explanation": "<link> is not visible to users, <a> is. Different purposes: linking resources vs navigation.",
+        "difficulty": "Junior",
+        "type": "theory"
+    },
+    {
+        "id": "html10",
+        "question": "What are void/self-closing elements in HTML?",
+        "answer": "Void elements don't have closing tags: <img>, <br>, <hr>, <input>, <meta>, <link>. They cannot contain content.",
+        "explanation": "In HTML5, you don't need to write <img /> - <img> is sufficient. The slash is optional.",
+        "difficulty": "Junior",
+        "type": "theory"
+    }
+]

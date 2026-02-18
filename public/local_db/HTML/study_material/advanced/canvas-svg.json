@@ -1,0 +1,49 @@
+{
+    "id": "canvas-svg",
+    "title": "Canvas & SVG Graphics",
+    "difficulty": "hard",
+    "estimatedTime": "18 min",
+    "theory": [
+        {
+            "heading": "Canvas vs SVG",
+            "text": "HTML5 provides two ways to create graphics: Canvas (raster, pixel-based) and SVG (vector, XML-based). Canvas is better for dynamic, pixel-dense graphics like games or photo editing. SVG is better for scalable graphics like icons, charts, or logos that need to scale without quality loss. Canvas uses JavaScript, SVG uses markup."
+        },
+        {
+            "heading": "HTML Canvas",
+            "text": "The <canvas> element provides a drawing surface controlled by JavaScript. Get the 2D context with getContext('2d'), then use methods like fillRect(), strokeRect(), arc(), and lineTo() to draw shapes. Canvas is immediate mode - once drawn, shapes become pixels and can't be individually modified. You must redraw the entire canvas to update."
+        },
+        {
+            "heading": "SVG (Scalable Vector Graphics)",
+            "text": "SVG is an XML-based vector image format. Each shape is a DOM element that can be styled with CSS and manipulated with JavaScript. SVG graphics scale perfectly to any size without quality loss. Use SVG for logos, icons, charts, and illustrations. SVG files can be embedded inline or linked as external files."
+        },
+        {
+            "heading": "When to Use Each",
+            "text": "Use Canvas for: games, photo manipulation, real-time data visualization, pixel-level control, or when you have many objects (10,000+). Use SVG for: icons, logos, charts, diagrams, interactive graphics, or when you need scalability and accessibility. SVG is searchable and accessible, Canvas is not."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Canvas Basic Drawing",
+            "code": "<canvas id=\"myCanvas\" width=\"400\" height=\"300\"></canvas>\n\n<script>\nconst canvas = document.getElementById('myCanvas');\nconst ctx = canvas.getContext('2d');\n\n// Draw rectangle\nctx.fillStyle = '#FF6B6B';\nctx.fillRect(50, 50, 100, 80);\n\n// Draw circle\nctx.beginPath();\nctx.arc(250, 90, 40, 0, Math.PI * 2);\nctx.fillStyle = '#4ECDC4';\nctx.fill();\n\n// Draw line\nctx.beginPath();\nctx.moveTo(50, 200);\nctx.lineTo(350, 200);\nctx.strokeStyle = '#45B7D1';\nctx.lineWidth = 3;\nctx.stroke();\n\n// Draw text\nctx.font = '24px Arial';\nctx.fillStyle = '#333';\nctx.fillText('Hello Canvas!', 50, 250);\n</script>",
+            "explanation": "Canvas requires JavaScript to draw. Get the 2D context, then use drawing methods. fillRect() draws filled rectangles, arc() draws circles, moveTo()/lineTo() draw lines, and fillText() draws text. Set styles before drawing."
+        },
+        {
+            "title": "SVG Inline Graphics",
+            "code": "<svg width=\"400\" height=\"300\" xmlns=\"http://www.w3.org/2000/svg\">\n  <!-- Rectangle -->\n  <rect x=\"50\" y=\"50\" width=\"100\" height=\"80\" \n        fill=\"#FF6B6B\" />\n  \n  <!-- Circle -->\n  <circle cx=\"250\" cy=\"90\" r=\"40\" \n          fill=\"#4ECDC4\" />\n  \n  <!-- Line -->\n  <line x1=\"50\" y1=\"200\" x2=\"350\" y2=\"200\" \n        stroke=\"#45B7D1\" stroke-width=\"3\" />\n  \n  <!-- Text -->\n  <text x=\"50\" y=\"250\" \n        font-family=\"Arial\" font-size=\"24\" fill=\"#333\">\n    Hello SVG!\n  </text>\n  \n  <!-- Path (complex shape) -->\n  <path d=\"M 100 250 L 150 200 L 200 250 Z\" \n        fill=\"#F7B731\" />\n</svg>",
+            "explanation": "SVG uses XML markup to define shapes. Each element is a DOM node that can be styled with attributes or CSS. SVG scales perfectly and is accessible. Use <rect>, <circle>, <line>, <text>, and <path> for different shapes."
+        },
+        {
+            "title": "Interactive SVG with JavaScript",
+            "code": "<svg width=\"200\" height=\"200\" id=\"interactive-svg\">\n  <circle id=\"myCircle\" cx=\"100\" cy=\"100\" r=\"50\" fill=\"#4ECDC4\" />\n</svg>\n\n<script>\nconst circle = document.getElementById('myCircle');\n\n// Change color on hover\ncircle.addEventListener('mouseenter', () => {\n  circle.setAttribute('fill', '#FF6B6B');\n});\n\ncircle.addEventListener('mouseleave', () => {\n  circle.setAttribute('fill', '#4ECDC4');\n});\n\n// Animate on click\ncircle.addEventListener('click', () => {\n  circle.style.transition = 'all 0.3s';\n  circle.setAttribute('r', '70');\n  setTimeout(() => circle.setAttribute('r', '50'), 300);\n});\n</script>\n\n<style>\n  #myCircle {\n    cursor: pointer;\n    transition: fill 0.3s;\n  }\n  #myCircle:hover {\n    fill: #FF6B6B;\n  }\n</style>",
+            "explanation": "SVG elements are DOM nodes, so you can add event listeners and manipulate them with JavaScript. You can also style them with CSS, including transitions and animations. This makes SVG perfect for interactive graphics."
+        }
+    ],
+    "keyTakeaways": [
+        "Canvas is raster (pixels), SVG is vector (scalable)",
+        "Use Canvas for games/photo editing, SVG for icons/charts",
+        "Canvas requires JavaScript, SVG can be pure markup",
+        "SVG elements are DOM nodes - can be styled with CSS",
+        "Canvas is immediate mode - redraw everything to update",
+        "SVG is accessible and searchable, Canvas is not"
+    ]
+}

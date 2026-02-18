@@ -1,0 +1,44 @@
+{
+    "id": "event-loop",
+    "title": "Event Loop & Concurrency",
+    "difficulty": "hard",
+    "estimatedTime": "25 min",
+    "theory": [
+        {
+            "heading": "What is the Event Loop?",
+            "text": "The Event Loop is the mechanism that allows JavaScript to perform non-blocking operations despite being single-threaded. It continuously monitors the Call Stack and the Callback Queue, moving callbacks to the stack when it's empty."
+        },
+        {
+            "heading": "Call Stack, Web APIs, and Queues",
+            "text": "JavaScript runtime consists of: Call Stack (where code executes), Web APIs (browser features like setTimeout, fetch), Task Queue (macrotasks), and Microtask Queue (promises, queueMicrotask). The Event Loop coordinates these components."
+        },
+        {
+            "heading": "Microtasks vs Macrotasks",
+            "text": "Microtasks (Promises, MutationObserver) have higher priority than Macrotasks (setTimeout, setInterval, I/O). After each macrotask, ALL microtasks are processed before the next macrotask."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Event Loop Execution Order",
+            "code": "console.log('1');\n\nsetTimeout(() => console.log('2'), 0);\n\nPromise.resolve().then(() => console.log('3'));\n\nconsole.log('4');\n\n// Output: 1, 4, 3, 2",
+            "explanation": "Synchronous code runs first (1, 4). Then microtasks (Promise = 3). Finally macrotasks (setTimeout = 2)."
+        },
+        {
+            "title": "Microtask Priority",
+            "code": "setTimeout(() => console.log('timeout'), 0);\n\nPromise.resolve()\n  .then(() => console.log('promise 1'))\n  .then(() => console.log('promise 2'));\n\nqueueMicrotask(() => console.log('microtask'));\n\n// Output: promise 1, promise 2, microtask, timeout",
+            "explanation": "All microtasks (promises, queueMicrotask) execute before any macrotask (setTimeout), even if setTimeout delay is 0."
+        },
+        {
+            "title": "Async/Await and Event Loop",
+            "code": "async function example() {\n  console.log('1');\n  \n  await Promise.resolve();\n  console.log('2'); // Runs as microtask\n  \n  setTimeout(() => console.log('3'), 0);\n}\n\nexample();\nconsole.log('4');\n\n// Output: 1, 4, 2, 3",
+            "explanation": "await pauses execution and resumes as a microtask. Code after await runs in the microtask queue."
+        }
+    ],
+    "keyTakeaways": [
+        "JavaScript is single-threaded but handles async via Event Loop",
+        "Execution order: Call Stack → Microtasks → Macrotasks",
+        "Promises (microtasks) run before setTimeout (macrotasks)",
+        "ALL microtasks complete before the next macrotask",
+        "Understanding this is crucial for debugging async code"
+    ]
+}

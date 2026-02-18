@@ -1,0 +1,49 @@
+{
+    "id": "basic-tags",
+    "title": "Basic HTML Tags",
+    "difficulty": "easy",
+    "estimatedTime": "12 min",
+    "theory": [
+        {
+            "heading": "Headings (h1-h6)",
+            "text": "HTML provides six levels of headings from <h1> to <h6>, where <h1> is the most important and <h6> is the least. Headings create a hierarchical structure for your content, improving both readability and SEO. Use only one <h1> per page as the main title, and use subsequent headings to create logical sections."
+        },
+        {
+            "heading": "Paragraphs and Text",
+            "text": "The <p> tag defines a paragraph of text. Browsers automatically add space before and after paragraphs. For line breaks within text without creating a new paragraph, use the <br> tag. For horizontal dividing lines, use the <hr> tag, which creates a thematic break in your content."
+        },
+        {
+            "heading": "Preserving Formatting",
+            "text": "The <pre> tag preserves both spaces and line breaks, displaying text exactly as written in the HTML. This is useful for displaying code snippets or ASCII art. Text inside <pre> is typically displayed in a monospace font."
+        },
+        {
+            "heading": "Comments",
+            "text": "HTML comments are written as <!-- comment text --> and are not displayed in the browser. They're useful for documenting your code, temporarily hiding content, or leaving notes for other developers. Comments can span multiple lines."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Headings Hierarchy",
+            "code": "<h1>Main Page Title</h1>\n<h2>Section Heading</h2>\n<h3>Subsection Heading</h3>\n<p>This is a paragraph of text.</p>\n\n<h2>Another Section</h2>\n<h3>Subsection</h3>\n<p>More content here.</p>",
+            "explanation": "Proper heading hierarchy creates a logical document outline. Use h1 for the main title, h2 for major sections, h3 for subsections, and so on. This improves accessibility and SEO."
+        },
+        {
+            "title": "Text Formatting Elements",
+            "code": "<p>This is a normal paragraph.</p>\n\n<p>This paragraph has a<br>line break in the middle.</p>\n\n<hr>\n\n<p>The horizontal rule above creates a visual separator.</p>\n\n<pre>\n  This text\n    preserves    spacing\n  and line breaks\n</pre>",
+            "explanation": "The <br> tag creates line breaks, <hr> creates horizontal rules for visual separation, and <pre> preserves exact formatting including spaces and line breaks."
+        },
+        {
+            "title": "Using Comments",
+            "code": "<!-- This is a comment and won't be displayed -->\n\n<h1>Welcome</h1>\n\n<!-- \n  Multi-line comment\n  for longer explanations\n  or temporarily hiding code\n-->\n\n<p>Visible content</p>\n\n<!-- <p>This paragraph is commented out</p> -->",
+            "explanation": "Comments are invisible to users but help developers understand code. Use them to explain complex sections, leave TODO notes, or temporarily disable code without deleting it."
+        }
+    ],
+    "keyTakeaways": [
+        "Use only one <h1> per page for the main title",
+        "Create logical heading hierarchy: h1 > h2 > h3, etc.",
+        "Use <p> for paragraphs, <br> for line breaks, <hr> for dividers",
+        "The <pre> tag preserves exact formatting and spacing",
+        "Comments <!-- --> are not displayed but help document code",
+        "Proper semantic structure improves accessibility and SEO"
+    ]
+}

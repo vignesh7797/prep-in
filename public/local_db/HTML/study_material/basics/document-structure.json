@@ -1,0 +1,49 @@
+{
+    "id": "document-structure",
+    "title": "HTML Document Structure",
+    "difficulty": "easy",
+    "estimatedTime": "10 min",
+    "theory": [
+        {
+            "heading": "What is HTML?",
+            "text": "HTML (HyperText Markup Language) is the standard markup language for creating web pages. It describes the structure of a web page using a series of elements represented by tags. HTML is not a programming language; it's a markup language that tells web browsers how to structure the content they display."
+        },
+        {
+            "heading": "Basic Document Structure",
+            "text": "Every HTML document follows a standard structure with four main parts: the DOCTYPE declaration, the html root element, the head section (containing metadata), and the body section (containing visible content). This hierarchical structure ensures browsers can correctly interpret and display your content."
+        },
+        {
+            "heading": "The DOCTYPE Declaration",
+            "text": "The <!DOCTYPE html> declaration tells the browser this is an HTML5 document. It must be the very first line of your HTML file, before the <html> tag. This declaration is not case-sensitive but is conventionally written in uppercase. It ensures the browser renders the page in standards mode rather than quirks mode."
+        },
+        {
+            "heading": "Head vs Body",
+            "text": "The <head> section contains metadata about the document that isn't displayed on the page, such as the title, character encoding, stylesheets, and scripts. The <body> section contains all the visible content that users see and interact with, including text, images, links, and other media."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Complete HTML5 Document",
+            "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>My First Page</title>\n</head>\n<body>\n  <h1>Hello, World!</h1>\n  <p>This is my first HTML page.</p>\n</body>\n</html>",
+            "explanation": "This is a minimal but complete HTML5 document. The DOCTYPE declares HTML5, lang attribute specifies language, charset ensures proper character encoding, viewport makes it mobile-responsive, and the body contains visible content."
+        },
+        {
+            "title": "Essential Meta Tags",
+            "code": "<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta name=\"description\" content=\"Learn HTML basics\">\n  <meta name=\"keywords\" content=\"HTML, tutorial, web development\">\n  <meta name=\"author\" content=\"Your Name\">\n  <title>HTML Tutorial</title>\n</head>",
+            "explanation": "Meta tags provide important information to browsers and search engines. The charset defines text encoding, viewport controls mobile display, description and keywords help with SEO, and title appears in the browser tab."
+        },
+        {
+            "title": "Linking External Resources",
+            "code": "<head>\n  <title>My Website</title>\n  <!-- Link to external CSS -->\n  <link rel=\"stylesheet\" href=\"styles.css\">\n  <!-- Link to favicon -->\n  <link rel=\"icon\" href=\"favicon.ico\">\n  <!-- Link to external JavaScript -->\n  <script src=\"script.js\" defer></script>\n</head>",
+            "explanation": "The head section is where you link external resources. CSS stylesheets use <link>, JavaScript files use <script>, and the defer attribute ensures scripts load after HTML parsing completes."
+        }
+    ],
+    "keyTakeaways": [
+        "Always start with <!DOCTYPE html> to declare HTML5",
+        "HTML documents have a hierarchical structure: html > head + body",
+        "The <head> contains metadata, the <body> contains visible content",
+        "Always include charset and viewport meta tags for proper rendering",
+        "Use the lang attribute on <html> for accessibility and SEO",
+        "Link external CSS and JavaScript files in the <head> section"
+    ]
+}

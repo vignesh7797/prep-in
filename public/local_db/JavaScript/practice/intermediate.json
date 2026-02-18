@@ -1,0 +1,207 @@
+[
+  {
+    "id": "js_32",
+    "question": "What are arrow functions?",
+    "answer": "Arrow functions (ES6) provide a shorter syntax for writing function expressions and do not have their own `this` context (lexical `this`).",
+    "codeSnippet": "// Standard\nvar add = function(a, b) { return a + b; };\n// Arrow\nvar add = (a, b) => a + b;",
+    "explanation": "They are concise and useful for keeping the context of `this` from the parent scope.",
+    "difficulty": "Mid",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_33",
+    "question": "What do mean by prototype design pattern?",
+    "answer": "The Prototype Pattern creates new objects by cloning an existing object (the prototype) rather than creating new instances from scratch.",
+    "codeSnippet": "var proto = { greet: function() { return \"Hello\"; } };\nvar newObj = Object.create(proto);",
+    "explanation": "It is useful for performance and memory efficiency when creating many similar objects.",
+    "difficulty": "Mid",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_34",
+    "question": "Differences between declaring variables using var, let and const.",
+    "answer": "`var` is function/global scoped and hoisted. `let` is block scoped and reassignable. `const` is block scoped and not reassignable.",
+    "codeSnippet": "var a = 1; \nlet b = 2;\nconst c = 3;\n// c = 4; // Error",
+    "explanation": "`let` and `const` prevent hoisting issues and accidental global pollution associated with `var`.",
+    "difficulty": "Mid",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_35",
+    "question": "What is the rest parameter and spread operator?",
+    "answer": "Rest parameter (`...args`) gathers remaining arguments into an array. Spread operator (`...arr`) expands an array/object into individual elements.",
+    "codeSnippet": "// Rest\nfunction sum(...args) { return args.reduce((a,b)=>a+b); }\n// Spread\nvar arr = [1, 2]; var arr2 = [...arr, 3, 4];",
+    "explanation": "They use the same syntax (`...`) but serve opposite purposes (collecting vs expanding).",
+    "difficulty": "Mid",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_36",
+    "question": "In JavaScript, how many different methods can you make an object?",
+    "answer": "Objects can be created using Object Literals, `new Object()`, Constructor Functions, `Object.create()`, Classes (ES6), and Factory Functions.",
+    "codeSnippet": "var o1 = {};\nvar o2 = new Object();\nvar o3 = Object.create(null);\nclass Obj {}",
+    "explanation": "Object literals are the most common and concise way.",
+    "difficulty": "Mid",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_37",
+    "question": "What is the use of promises in javascript?",
+    "answer": "Promises are used to handle asynchronous operations more cleanly than callbacks, avoiding \"callback hell\".",
+    "codeSnippet": "new Promise((resolve, reject) => {\n  if (success) resolve(\"Success\");\n  else reject(\"Error\");\n}).then(data => console.log(data));",
+    "explanation": "A Promise represents a value that may be available now, later, or never. It has states: Pending, Fulfilled, Rejected.",
+    "difficulty": "Mid",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_38",
+    "question": "What are classes in javascript?",
+    "answer": "Classes (ES6) are syntactic sugar over JavaScript's existing prototype-based inheritance, providing a cleaner, more traditional OOP syntax.",
+    "codeSnippet": "class Person {\n  constructor(name) { this.name = name; }\n  greet() { return \"Hi \" + this.name; }\n}",
+    "explanation": "Under the hood, they still use functions and prototypes.",
+    "difficulty": "Mid",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_39",
+    "question": "What are generator functions?",
+    "answer": "Generator functions (syntax `function*`) can pause execution (`yield`) and resume later. They return a Generator object.",
+    "codeSnippet": "function* idMaker() {\n  var index = 0;\n  while(true) yield index++;\n}\nvar gen = idMaker();\nconsole.log(gen.next().value); // 0",
+    "explanation": "They are useful for implementing iterators and managing asynchronous control flow.",
+    "difficulty": "Mid",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_40",
+    "question": "Explain WeakSet in javascript.",
+    "answer": "A WeakSet is a collection of objects only (no primitives). References to objects in the set are weak, meaning they don't prevent garbage collection.",
+    "codeSnippet": "var ws = new WeakSet();\nvar obj = {};\nws.add(obj);",
+    "explanation": "It is not iterable and has no size property.",
+    "difficulty": "Mid",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_41",
+    "question": "Why do we use callbacks?",
+    "answer": "Callbacks ensure that a function executes only after a specific task (usually asynchronous) has completed, maintaining order in non-blocking code.",
+    "codeSnippet": "fs.readFile('file.txt', (err, data) => {\n  console.log(data);\n});",
+    "explanation": "They prevent the code from proceeding before dependencies (like data from an API) are ready.",
+    "difficulty": "Mid",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_42",
+    "question": "Explain WeakMap in javascript.",
+    "answer": "A WeakMap is a collection of key-value pairs where keys must be objects. References to keys are weak, allowing garbage collection if the key object is not used elsewhere.",
+    "codeSnippet": "var wm = new WeakMap();\nvar obj = {};\nwm.set(obj, \"value\");",
+    "explanation": "It is not iterable and keys are not enumerable.",
+    "difficulty": "Mid",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_43",
+    "question": "What is Object Destructuring?",
+    "answer": "Object destructuring is a syntax that allows unpacking properties from objects into distinct variables.",
+    "codeSnippet": "const user = { id: 1, name: \"Alice\" };\nconst { name } = user;\nconsole.log(name); // \"Alice\"",
+    "explanation": "It simplifies code when accessing multiple properties of an object.",
+    "difficulty": "Mid",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_44",
+    "question": "Difference between prototypal and classical inheritance",
+    "answer": "Classical inheritance uses classes (blueprints) to create objects (instances). Prototypal inheritance allows objects to inherit directly from other objects.",
+    "explanation": "JavaScript uses prototypal inheritance, where instances are linked to a prototype object via the prototype chain.",
+    "difficulty": "Mid",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_45",
+    "question": "What is a Temporal Dead Zone?",
+    "answer": "TDZ is the time between the start of a block and the declaration of a `let` or `const` variable. Accessing the variable during this time throws a ReferenceError.",
+    "codeSnippet": "{\n  // TDZ starts\n  console.log(x); // ReferenceError\n  let x = 3; // TDZ ends\n}",
+    "explanation": "It ensures variables are not used before they are initialized.",
+    "difficulty": "Mid",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_46",
+    "question": "What do you mean by JavaScript Design Patterns?",
+    "answer": "Design patterns are reusable solutions to common software design problems. In JS, common patterns include Module, Singleton, Observer, and Factory patterns.",
+    "explanation": "They help organize code, improve maintainability, and solve structural or behavioral issues.",
+    "difficulty": "Mid",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_47",
+    "question": "Is JavaScript a pass-by-reference or pass-by-value language?",
+    "answer": "JavaScript is always pass-by-value. However, for objects, the \"value\" being passed is the reference (memory address), not the object itself.",
+    "explanation": "This is often confusingly called \"pass-by-reference\", but technically the reference itself is passed by value.",
+    "difficulty": "Mid",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_48",
+    "question": "Difference between Async/Await and Generators usage to achieve the same functionality.",
+    "answer": "Async/Await is cleaner syntax specifically for Promises. Generators rely on `yield` and an iterator to pause execution, requiring a runner function to handle async flows.",
+    "explanation": "Async/Await is essentially a wrapper around generators and promises, making async code look synchronous.",
+    "difficulty": "Mid",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_49",
+    "question": "What are the primitive data types in JavaScript?",
+    "answer": "The primitive types are: String, Number, BigInt, Boolean, Undefined, Null, and Symbol.",
+    "explanation": "They are immutable and not objects.",
+    "difficulty": "Mid",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_50",
+    "question": "What is the role of deferred scripts in JavaScript?",
+    "answer": "The `defer` attribute in a `<script>` tag tells the browser to download the script while parsing HTML but wait to execute it until the HTML parsing is complete.",
+    "codeSnippet": "<script src=\"script.js\" defer></script>",
+    "explanation": "It prevents script blocking (parser blocking) and ensures the DOM is ready before the script runs.",
+    "difficulty": "Mid",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_51",
+    "question": "What has to be done in order to put Lexical Scoping into practice?",
+    "answer": "Lexical scoping is inherent in JavaScript. It relies on where functions are declared in the source code to determine variable access.",
+    "codeSnippet": "function outer() {\n  var x = 1;\n  function inner() {\n    console.log(x); // Accesses x from lexical scope\n  }\n  return inner;\n}",
+    "explanation": "A function's internal state includes a reference to the environment where it was created (closure).",
+    "difficulty": "Mid",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_52",
+    "question": "What is the purpose of the following JavaScript code?",
+    "answer": "The code defines a function that has a local variable 'scope' and returns an inner function that returns that local variable.",
+    "codeSnippet": "var scope = \"global scope\";\nfunction check() {\n  var scope = \"local scope\";\n  function f() { return scope; }\n  return f;\n}",
+    "explanation": "It demonstrates closures and lexical scoping. Even if executed outside, `f` retains access to `check`'s scope.",
+    "difficulty": "Mid",
+    "type": "code",
+    "category": "JavaScript"
+  }
+]

@@ -1,0 +1,20 @@
+{
+    "language": "HTML",
+    "practice_sets": [
+        {
+            "level": "basic",
+            "file": "basic.json",
+            "count": 10
+        },
+        {
+            "level": "intermediate",
+            "file": "intermediate.json",
+            "count": 10
+        },
+        {
+            "level": "advanced",
+            "file": "advanced.json",
+            "count": 10
+        }
+    ]
+}

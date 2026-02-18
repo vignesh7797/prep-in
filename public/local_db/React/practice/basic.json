@@ -1,0 +1,106 @@
+[
+    {
+        "id": "react1",
+        "question": "What is React and what problem does it solve?",
+        "answer": "React is a JavaScript library for building user interfaces. It solves the problem of efficiently updating and rendering components when data changes using a virtual DOM.",
+        "explanation": "React's declarative approach makes UI code more predictable and easier to debug than imperative DOM manipulation.",
+        "difficulty": "Junior",
+        "type": "theory"
+    },
+    {
+        "id": "react2",
+        "question": "What is JSX?",
+        "answer": "JSX is a syntax extension that allows writing HTML-like code in JavaScript. It gets compiled to React.createElement() calls.",
+        "codeSnippet": "// JSX\nconst element = <h1>Hello, world!</h1>;\n\n// Compiles to:\nconst element = React.createElement('h1', null, 'Hello, world!');",
+        "explanation": "JSX is not required but makes React code more readable. Babel transpiles JSX to JavaScript.",
+        "difficulty": "Junior",
+        "type": "code"
+    },
+    {
+        "id": "react3",
+        "question": "What is the difference between state and props?",
+        "answer": "Props are passed from parent to child (read-only). State is managed within a component and can be updated. Props flow down, state lives within.",
+        "explanation": "Props are immutable in the child component. State changes trigger re-renders.",
+        "difficulty": "Junior",
+        "type": "theory"
+    },
+    {
+        "id": "react4",
+        "question": "What is the useState hook?",
+        "answer": "useState is a Hook that lets you add state to functional components. Returns an array: [currentValue, setterFunction].",
+        "codeSnippet": "import { useState } from 'react';\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  \n  return (\n    <button onClick={() => setCount(count + 1)}>\n      Clicked {count} times\n    </button>\n  );\n}",
+        "explanation": "The setter function doesn't merge state like class components - it replaces it.",
+        "difficulty": "Junior",
+        "type": "code"
+    },
+    {
+        "id": "react5",
+        "question": "What is the useEffect hook used for?",
+        "answer": "useEffect lets you perform side effects in functional components: data fetching, subscriptions, DOM manipulation, timers.",
+        "codeSnippet": "useEffect(() => {\n  // Effect code runs after render\n  document.title = `Count: ${count}`;\n  \n  // Cleanup function (optional)\n  return () => {\n    document.title = 'React App';\n  };\n}, [count]); // Dependency array",
+        "explanation": "Dependency array controls when effect runs. Empty [] = once, no array = every render, [deps] = when deps change.",
+        "difficulty": "Junior",
+        "type": "code"
+    },
+    {
+        "id": "react6",
+        "question": "What is component composition in React?",
+        "answer": "Composition is building complex UIs from smaller, reusable components. React uses children prop for containment patterns.",
+        "codeSnippet": "function Card({ children }) {\n  return <div className=\"card\">{children}</div>;\n}\n\nfunction App() {\n  return (\n    <Card>\n      <h2>Title</h2>\n      <p>Content</p>\n    </Card>\n  );\n}",
+        "explanation": "Prefer composition over inheritance in React. Use children prop for flexible, reusable components.",
+        "difficulty": "Junior",
+        "type": "code"
+    },
+    {
+        "id": "react7",
+        "question": "What is prop drilling and how can you avoid it?",
+        "answer": "Prop drilling is passing props through multiple component layers. Solutions: Context API, state management libraries (Redux, Zustand), or component composition.",
+        "explanation": "Context API is built into React. Use it for global state like theme, auth, language.",
+        "difficulty": "Junior",
+        "type": "theory"
+    },
+    {
+        "id": "react8",
+        "question": "What is the key prop and why is it important?",
+        "answer": "The key prop helps React identify which items changed, added, or removed in lists. Must be unique among siblings.",
+        "codeSnippet": "// ❌ Bad - using index\nitems.map((item, index) => <li key={index}>{item}</li>)\n\n// ✅ Good - using unique ID\nitems.map(item => <li key={item.id}>{item.name}</li>)",
+        "explanation": "Never use array index as key if list can reorder. It breaks component state and causes bugs.",
+        "difficulty": "Junior",
+        "type": "code"
+    },
+    {
+        "id": "react9",
+        "question": "What is controlled vs uncontrolled components?",
+        "answer": "Controlled: React state controls form values. Uncontrolled: DOM handles form values (use refs). Controlled is preferred for validation.",
+        "codeSnippet": "// Controlled\nconst [value, setValue] = useState('');\n<input value={value} onChange={e => setValue(e.target.value)} />\n\n// Uncontrolled\nconst inputRef = useRef();\n<input ref={inputRef} defaultValue=\"\" />",
+        "explanation": "Controlled components provide immediate validation and dynamic behavior. Uncontrolled for simple forms.",
+        "difficulty": "Junior",
+        "type": "code"
+    },
+    {
+        "id": "react10",
+        "question": "What is the virtual DOM?",
+        "answer": "The virtual DOM is a lightweight copy of the actual DOM. React compares versions (diffing) and updates only what changed (reconciliation).",
+        "explanation": "This makes updates efficient. React batches changes and minimizes expensive DOM operations.",
+        "difficulty": "Junior",
+        "type": "theory"
+    },
+    {
+        "id": "react11",
+        "question": "What are React Fragments?",
+        "answer": "Fragments let you group children without adding extra DOM nodes. Use <Fragment> or shorthand <>.",
+        "codeSnippet": "// Long syntax (needed for keys)\n<Fragment key={item.id}>\n  <td>{item.name}</td>\n  <td>{item.age}</td>\n</Fragment>\n\n// Short syntax\n<>\n  <h1>Title</h1>\n  <p>Text</p>\n</>",
+        "explanation": "Fragments avoid unnecessary wrapper divs that break CSS layouts.",
+        "difficulty": "Junior",
+        "type": "code"
+    },
+    {
+        "id": "react12",
+        "question": "What is React.memo() and when should you use it?",
+        "answer": "React.memo() is a HOC that memoizes component, preventing re-renders if props haven't changed. Use for expensive renders.",
+        "codeSnippet": "const ExpensiveComponent = React.memo(({ data }) => {\n  // Expensive calculations\n  return <div>{processData(data)}</div>;\n});",
+        "explanation": "Don't overuse memo - it has overhead. Profile first. Shallow comparison by default.",
+        "difficulty": "Junior",
+        "type": "code"
+    }
+]

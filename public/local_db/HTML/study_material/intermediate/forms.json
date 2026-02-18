@@ -1,0 +1,49 @@
+{
+    "id": "forms",
+    "title": "HTML Forms",
+    "difficulty": "medium",
+    "estimatedTime": "15 min",
+    "theory": [
+        {
+            "heading": "What are HTML Forms?",
+            "text": "HTML forms are used to collect user input and send it to a server for processing. Forms are created using the <form> element, which contains various input elements like text fields, checkboxes, radio buttons, and submit buttons. Forms are essential for user interaction, from simple contact forms to complex registration systems."
+        },
+        {
+            "heading": "Form Attributes",
+            "text": "The <form> tag has important attributes: action (URL where form data is sent), method (GET or POST), enctype (encoding type for file uploads), and autocomplete (enable/disable autofill). The method attribute determines how data is sent: GET appends data to URL (visible), POST sends data in request body (hidden)."
+        },
+        {
+            "heading": "Input Types",
+            "text": "HTML5 introduced many new input types beyond the basic text field: email, password, number, date, time, color, range, tel, url, and search. These types provide built-in validation, appropriate mobile keyboards, and better user experience. Browsers that don't support newer types fall back to text input."
+        },
+        {
+            "heading": "Form Validation",
+            "text": "HTML5 provides built-in validation attributes: required (field must be filled), pattern (regex validation), min/max (numeric ranges), minlength/maxlength (text length), and type-specific validation (email format, URL format). This client-side validation improves user experience but should always be complemented with server-side validation for security."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Basic Form Structure",
+            "code": "<form action=\"/submit\" method=\"POST\">\n  <label for=\"name\">Name:</label>\n  <input type=\"text\" id=\"name\" name=\"name\" required>\n  \n  <label for=\"email\">Email:</label>\n  <input type=\"email\" id=\"email\" name=\"email\" required>\n  \n  <label for=\"message\">Message:</label>\n  <textarea id=\"message\" name=\"message\" rows=\"4\"></textarea>\n  \n  <button type=\"submit\">Send</button>\n</form>",
+            "explanation": "A basic form with text, email inputs, and textarea. The action attribute specifies where to send data, method is POST for sensitive data, required ensures fields are filled, and labels improve accessibility by connecting text to inputs."
+        },
+        {
+            "title": "HTML5 Input Types",
+            "code": "<form>\n  <input type=\"email\" placeholder=\"Email\" required>\n  <input type=\"password\" placeholder=\"Password\" minlength=\"8\">\n  <input type=\"number\" min=\"1\" max=\"100\" value=\"50\">\n  <input type=\"date\" min=\"2026-01-01\">\n  <input type=\"time\">\n  <input type=\"color\" value=\"#ff0000\">\n  <input type=\"range\" min=\"0\" max=\"100\" value=\"50\">\n  <input type=\"tel\" pattern=\"[0-9]{3}-[0-9]{3}-[0-9]{4}\">\n  <input type=\"url\" placeholder=\"https://example.com\">\n</form>",
+            "explanation": "HTML5 input types provide built-in validation and appropriate mobile keyboards. Email validates format, number restricts to numbers with min/max, date shows date picker, color shows color picker, and pattern allows custom regex validation."
+        },
+        {
+            "title": "Checkboxes, Radio Buttons, and Select",
+            "code": "<form>\n  <!-- Checkboxes (multiple selection) -->\n  <label><input type=\"checkbox\" name=\"skills\" value=\"html\"> HTML</label>\n  <label><input type=\"checkbox\" name=\"skills\" value=\"css\"> CSS</label>\n  \n  <!-- Radio buttons (single selection) -->\n  <label><input type=\"radio\" name=\"level\" value=\"beginner\"> Beginner</label>\n  <label><input type=\"radio\" name=\"level\" value=\"advanced\"> Advanced</label>\n  \n  <!-- Dropdown select -->\n  <select name=\"country\">\n    <option value=\"\">Choose...</option>\n    <option value=\"us\">United States</option>\n    <option value=\"uk\">United Kingdom</option>\n  </select>\n</form>",
+            "explanation": "Checkboxes allow multiple selections (same name, different values), radio buttons allow single selection (same name creates a group), and select creates dropdown menus. Always provide labels for accessibility."
+        }
+    ],
+    "keyTakeaways": [
+        "Use POST method for sensitive data, GET for search/filter forms",
+        "Always include labels with for attribute matching input id",
+        "HTML5 input types provide built-in validation and better UX",
+        "Use required, pattern, min/max for client-side validation",
+        "Radio buttons with same name create mutually exclusive groups",
+        "Always validate on server-side even with client-side validation"
+    ]
+}

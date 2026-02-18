@@ -1,0 +1,88 @@
+[
+    {
+        "id": "css1",
+        "question": "What is the CSS Box Model?",
+        "answer": "The box model consists of: content, padding, border, and margin. Total width = content + padding + border (in standard box model).",
+        "explanation": "Use box-sizing: border-box to include padding and border in the element's width/height.",
+        "difficulty": "Junior",
+        "type": "theory"
+    },
+    {
+        "id": "css2",
+        "question": "Explain the difference between 'display: none' and 'visibility: hidden'.",
+        "answer": "display: none removes element from layout (doesn't take space). visibility: hidden hides element but keeps its space.",
+        "explanation": "display: none affects layout flow, visibility: hidden doesn't. Both hide the element visually.",
+        "difficulty": "Junior",
+        "type": "theory"
+    },
+    {
+        "id": "css3",
+        "question": "What is CSS Specificity and how is it calculated?",
+        "answer": "Specificity determines which CSS rule applies. Calculated as: Inline styles (1000) > IDs (100) > Classes/attributes (10) > Elements (1).",
+        "codeSnippet": "/* Specificity: 1 */\np { color: black; }\n\n/* Specificity: 10 */\n.text { color: blue; }\n\n/* Specificity: 100 */\n#title { color: red; }\n\n/* Specificity: 1000 */\n<p style=\"color: green;\">",
+        "explanation": "Higher specificity wins. If equal, the last rule wins (cascade).",
+        "difficulty": "Junior",
+        "type": "code"
+    },
+    {
+        "id": "css4",
+        "question": "What is Flexbox and when should you use it?",
+        "answer": "Flexbox is a 1-dimensional layout system for arranging items in rows or columns. Best for navigation bars, card layouts, centering content.",
+        "codeSnippet": ".container {\n  display: flex;\n  justify-content: center; /* horizontal alignment */\n  align-items: center;     /* vertical alignment */\n  gap: 1rem;              /* spacing between items */\n}",
+        "explanation": "Flexbox automatically handles sizing and spacing. Great for responsive layouts and alignment.",
+        "difficulty": "Junior",
+        "type": "code"
+    },
+    {
+        "id": "css5",
+        "question": "What is CSS Grid and how does it differ from Flexbox?",
+        "answer": "Grid is a 2-dimensional layout system (rows AND columns). Flexbox is 1-dimensional (row OR column). Grid is better for complex layouts.",
+        "codeSnippet": ".grid-container {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 20px;\n}",
+        "explanation": "Use Grid for page layouts, Flexbox for component layouts. They can be combined.",
+        "difficulty": "Junior",
+        "type": "code"
+    },
+    {
+        "id": "css6",
+        "question": "Explain CSS position values: static, relative, absolute, fixed, sticky.",
+        "answer": "static: default flow. relative: positioned relative to itself. absolute: relative to nearest positioned ancestor. fixed: relative to viewport. sticky: switches between relative and fixed.",
+        "explanation": "Position absolute requires a positioned parent (non-static). Fixed elements stay in view on scroll.",
+        "difficulty": "Junior",
+        "type": "theory"
+    },
+    {
+        "id": "css7",
+        "question": "What are CSS pseudo-classes and pseudo-elements?",
+        "answer": "Pseudo-classes (:hover, :focus, :nth-child) target element states. Pseudo-elements (::before, ::after, ::first-letter) style specific parts.",
+        "codeSnippet": "/* Pseudo-class - single colon */\na:hover { color: blue; }\n\n/* Pseudo-element - double colon */\np::first-letter { font-size: 2em; }",
+        "explanation": "Pseudo-classes use single colon :, pseudo-elements use double colon ::.",
+        "difficulty": "Junior",
+        "type": "code"
+    },
+    {
+        "id": "css8",
+        "question": "What is the difference between 'em' and 'rem' units?",
+        "answer": "em is relative to parent font-size. rem is relative to root (html) font-size. rem is more predictable.",
+        "codeSnippet": "html { font-size: 16px; }\n\n.parent { font-size: 20px; }\n.child { \n  font-size: 2em;  /* 40px (2 × 20) */\n  padding: 2rem;   /* 32px (2 × 16) */\n}",
+        "explanation": "Use rem for consistency across components. em is useful for scaling components proportionally.",
+        "difficulty": "Junior",
+        "type": "code"
+    },
+    {
+        "id": "css9",
+        "question": "What is the cascade in CSS?",
+        "answer": "The cascade determines which styles apply when multiple rules target the same element. Order: Importance (!important) > Specificity > Source Order.",
+        "explanation": "Later rules override earlier ones if specificity is equal. Avoid !important except for utilities.",
+        "difficulty": "Junior",
+        "type": "theory"
+    },
+    {
+        "id": "css10",
+        "question": "How do you center a div horizontally and vertically?",
+        "answer": "Multiple methods: Flexbox (easiest), Grid, or absolute positioning with transform.",
+        "codeSnippet": "/* Method 1: Flexbox (recommended) */\n.container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n}\n\n/* Method 2: Grid */\n.container {\n  display: grid;\n  place-items: center;\n  height: 100vh;\n}",
+        "explanation": "Flexbox and Grid are modern, responsive solutions. Avoid calc() and transform hacks when possible.",
+        "difficulty": "Junior",
+        "type": "code"
+    }
+]

@@ -1,0 +1,39 @@
+{
+    "id": "prototypes",
+    "title": "Prototypes & Inheritance",
+    "difficulty": "hard",
+    "estimatedTime": "20 min",
+    "theory": [
+        {
+            "heading": "Prototypal Inheritance",
+            "text": "JavaScript uses prototypal inheritance, not classical inheritance. Every object has a private property `[[Prototype]]` (accessed via `__proto__` or `Object.getPrototypeOf`) that links to another object. When you access a property, JS checks the object, then its prototype, then the prototype's prototype, forming a 'Prototype Chain'."
+        },
+        {
+            "heading": "Constructor Functions & Classes",
+            "text": "Before ES6 classes, we used Constructor Functions with the `new` keyword to create objects. Methods were added to `Constructor.prototype` to be shared. ES6 `class` syntax is mostly syntactic sugar over this system but provides a cleaner, more familiar interface for inheritance."
+        },
+        {
+            "heading": "Object.create()",
+            "text": "`Object.create(proto)` creates a new object with the specified object as its prototype. This allows for more direct control over inheritance without using constructors or classes."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Prototype Chain",
+            "code": "const animal = {\n  eats: true,\n  walk() {\n    console.log('Animal walks');\n  }\n};\n\nconst rabbit = Object.create(animal);\nrabbit.jumps = true;\n\nconsole.log(rabbit.eats); // true (inherited)\nrabbit.walk(); // 'Animal walks' (inherited)\nconsole.log(rabbit.jumps); // true (own property)",
+            "explanation": "The 'rabbit' object inherits properties from 'animal'. If a property isn't found on 'rabbit', JS looks up the chain to 'animal'."
+        },
+        {
+            "title": "ES6 Classes (Under the Hood)",
+            "code": "class Dog {\n  constructor(name) {\n    this.name = name;\n  }\n  bark() {\n    console.log(`${this.name} says woof!`);\n  }\n}\n\nconst d = new Dog('Buddy');\nd.bark();\n\n// Verification\nconsole.log(typeof Dog); // 'function'\nconsole.log(d.__proto__ === Dog.prototype); // true",
+            "explanation": "Classes are special functions. Methods defined in the class body are actually added to the prototype object."
+        }
+    ],
+    "keyTakeaways": [
+        "JavaScript object inheritance is based on the Prototype Chain.",
+        "`__proto__` is the link to the parent prototype object.",
+        "ES6 `class` is syntactic sugar over prototype-based inheritance.",
+        "Modifying standard prototypes (e.g., `Array.prototype`) is bad practice (Monkey Patching).",
+        "Understanding prototypes is crucial for debugging weird inheritance issues."
+    ]
+}

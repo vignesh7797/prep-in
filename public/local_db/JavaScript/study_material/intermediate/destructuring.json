@@ -1,0 +1,39 @@
+{
+    "id": "destructuring",
+    "title": "Destructuring & Spread",
+    "difficulty": "medium",
+    "estimatedTime": "10 min",
+    "theory": [
+        {
+            "heading": "Destructuring Assignment",
+            "text": "Destructuring is a special syntax that allows us to 'unpack' arrays or objects into a bunch of variables. It makes extracting data from complex structures much cleaner. For usage: `const { name, age } = user;` or `const [first, ...rest] = array;`."
+        },
+        {
+            "heading": "Spread Syntax (...)",
+            "text": "The spread syntax (`...`) expands an iterable (like an array or string) into more elements. In function calls, it expands arguments. In object literals, it expands properties. It's widely used for shallow copying and merging data structures."
+        },
+        {
+            "heading": "Rest Operator (...)",
+            "text": "The syntax is the same as Spread but used in a different context. When used in function definitions or destructuring, it 'collects' the remaining elements into an array. E.g., `function(a, ...args)`."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Object & Array Destructuring",
+            "code": "// Object\nconst user = { id: 1, info: { name: 'Alice' } };\nconst { info: { name } } = user;\nconsole.log(name); // 'Alice'\n\n// Array\nconst colors = ['red', 'green', 'blue'];\nconst [primary, ...others] = colors;\nconsole.log(primary); // 'red'\nconsole.log(others); // ['green', 'blue']",
+            "explanation": "Destructuring allows extraction of deep properties and splitting arrays efficiently."
+        },
+        {
+            "title": "Rest vs Spread",
+            "code": "// Spread: Expands\nconst arr1 = [1, 2];\nconst arr2 = [...arr1, 3, 4]; // [1, 2, 3, 4]\n\n// Rest: Collects\nfunction sum(...numbers) {\n  return numbers.reduce((a, b) => a + b, 0);\n}\nconsole.log(sum(1, 2, 3)); // 6",
+            "explanation": "Remember: Spread expands elements out; Rest collects/gathers elements in."
+        }
+    ],
+    "keyTakeaways": [
+        "Destructuring simplifies data extraction from objects and arrays.",
+        "You can rename variables during destructuring: `const { name: fullName } = user;`.",
+        "Spread `...` is great for copying and merging (shallow copy).",
+        "Rest `...` gathers remaining arguments or properties.",
+        "Combined usage leads to very concise global state management code (e.g., Redux reducers)."
+    ]
+}

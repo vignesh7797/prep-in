@@ -1,0 +1,311 @@
+[
+  {
+    "id": "js_01",
+    "question": "What are the different data types present in javascript?",
+    "answer": "JavaScript has primitive types (String, Number, BigInt, Boolean, Undefined, Null, Symbol) and non-primitive types (Object).",
+    "codeSnippet": "var str = \"Vivek Singh Bisht\"; // String\nvar x = 3; // Number\nvar bigInteger = 234567890123456789012345678901234567890n; // BigInt\nvar a = 2; var b = 3; (a==b); // Boolean (false)\nvar x; // Undefined\nvar z = null; // Null\nvar symbol1 = Symbol('symbol'); // Symbol\nvar obj1 = { x: 43, y: \"Hello world!\" }; // Object",
+    "explanation": "Primitive data types store a single value, while non-primitive types (Objects) are used to store collections of data and complex values.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_02",
+    "question": "Explain Hoisting in javascript.",
+    "answer": "Hoisting is the default behavior of JavaScript where all variable and function declarations are moved to the top of their scope before execution.",
+    "codeSnippet": "hoistedVariable = 3;\nconsole.log(hoistedVariable); // outputs 3\nvar hoistedVariable;\n\nhoistedFunction(); // Outputs \" Hello world! \"\nfunction hoistedFunction(){\n  console.log(\" Hello world! \");\n}",
+    "explanation": "This means variables and functions can be used before they are declared in the code. However, only declarations are hoisted, not initializations.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_03",
+    "question": "Why do we use the word \"debugger\" in javascript?",
+    "answer": "The 'debugger' keyword is used to set a breakpoint in the code. If a debugger is available (like in browser dev tools), execution stops at this line.",
+    "codeSnippet": "function check() {\n  debugger; // Execution stops here if developer tools are open\n  var x = 15;\n}",
+    "explanation": "It allows developers to examine the state of the application, variables, and call stack at that specific point to identify and fix errors.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_04",
+    "question": "Difference between \" == \" and \" === \" operators.",
+    "answer": "The '==' operator checks for value equality and performs type coercion if necessary. The '===' operator checks for both value and type equality (strict equality) without coercion.",
+    "codeSnippet": "var x = 2;\nvar y = \"2\";\n(x == y) // Returns true (value same, type coerced)\n(x === y) // Returns false (different types: number vs string)",
+    "explanation": "It is generally recommended to use '===' to avoid unexpected results caused by implicit type conversion.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_05",
+    "question": "Difference between var and let keyword in javascript.",
+    "answer": "'var' is function-scoped and hoisted. 'let' is block-scoped and not hoisted (it stays in the Temporal Dead Zone until declared).",
+    "codeSnippet": "// var example\nif (true) {\n  var v = 1;\n}\nconsole.log(v); // 1 (accessible outside block)\n\n// let example\nif (true) {\n  let l = 2;\n}\nconsole.log(l); // Error: l is not defined (block scoped)",
+    "explanation": "'let' was introduced in ES6 to provide block-level scoping, reducing errors common with 'var's function scoping.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_06",
+    "question": "Explain Implicit Type Coercion in javascript.",
+    "answer": "Implicit type coercion is the automatic conversion of values from one data type to another (e.g., string to number) by JavaScript during operations.",
+    "codeSnippet": "var x = 3;\nvar y = \"3\";\nx + y // Returns \"33\" (String coercion)\nx - y // Returns 0 (Number coercion)\n\nvar a = 0; var b = \"Hello\";\nif(a) { /* won't run */ } // Boolean coercion (0 is falsy)\nif(b) { /* will run */ } // Boolean coercion (non-empty string is truthy)",
+    "explanation": "It happens with operators like +, -, *, /, and logical operators. Understanding truthy/falsy values is crucial here.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_07",
+    "question": "Is javascript a statically typed or a dynamically typed language?",
+    "answer": "JavaScript is a dynamically typed language.",
+    "codeSnippet": "var a = 23;\na = \"Hello World!\"; // No error, type can change at runtime",
+    "explanation": "In dynamically typed languages, type checks happen at runtime. Variables are not bound to a specific data type and can hold values of any type.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_08",
+    "question": "What is NaN property in JavaScript?",
+    "answer": "NaN stands for \"Not-a-Number\". It represents a value that is not a legal number.",
+    "codeSnippet": "isNaN(\"Hello\") // Returns true\nisNaN(345) // Returns false\ntypeof NaN // Returns \"number\"",
+    "explanation": "Ideally, it results from undefined mathematical operations (like 0/0) or trying to parse a non-numeric string. isNaN() is used to detect it.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_09",
+    "question": "Explain passed by value and passed by reference.",
+    "answer": "Primitive types are passed by value (a copy is created). Non-primitive types (Objects) are passed by reference (address is passed).",
+    "codeSnippet": "// Pass by Value\nvar x = 2; var y = x; y = 3;\nconsole.log(x); // 2 (unchanged)\n\n// Pass by Reference\nvar obj = { a: 1 }; var obj2 = obj;\nobj2.a = 5;\nconsole.log(obj.a); // 5 (changed because obj2 points to same address)",
+    "explanation": "Changing a variable passed by value doesn't affect the original. Changing an object property passed by reference affects the original object.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_10",
+    "question": "What is an Immediately Invoked Function in JavaScript?",
+    "answer": "An IIFE (Immediately Invoked Function Expression) is a function that runs immediately after it is defined.",
+    "codeSnippet": "(function(){\n  console.log(\"I run immediately!\");\n})();",
+    "explanation": "The first set of parentheses `(function(){...})` turns the declaration into an expression, and the second `()` invokes it. It's often used to create a private scope.",
+    "difficulty": "Junior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_11",
+    "question": "What do you mean by strict mode in javascript and characteristics of javascript strict-mode?",
+    "answer": "Strict mode is a feature (enabled via 'use strict') that enforces stricter parsing and error handling in JavaScript.",
+    "codeSnippet": "\"use strict\";\nx = 3.14; // Throws an error because x is not declared",
+    "explanation": "It prevents using undeclared variables, duplicate parameter names, and usage of future reserved keywords, making code more secure and robust.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_12",
+    "question": "Explain Higher Order Functions in javascript.",
+    "answer": "A higher-order function is a function that takes another function as an argument or returns a function.",
+    "codeSnippet": "function higherOrder(fn) {\n  fn();\n}\n\nhigherOrder(function() { console.log(\"Hello\"); });\n\nfunction returnFunc() {\n  return function() { return \"Returned function\"; };\n}",
+    "explanation": "This is possible because functions are first-class citizens in JavaScript.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_13",
+    "question": "Explain \"this\" keyword.",
+    "answer": "The 'this' keyword refers to the object that the function is a property of (the execution context). Its value depends on how the function is invoked.",
+    "codeSnippet": "var obj = {\n  name: \"vivek\",\n  getName: function(){\n    console.log(this.name);\n  }\n}\nobj.getName(); // \"vivek\" (called by obj)\n\nvar func = obj.getName;\nfunc(); // undefined (or window object in non-strict mode)",
+    "explanation": "In methods, 'this' refers to the owner object. In global functions, it refers to the global object (window). In strict mode, it is undefined in simple calls.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_14",
+    "question": "What do you mean by Self Invoking Functions?",
+    "answer": "Self Invoking Functions are functions that execute automatically without being explicitly called. They are synonymous with IIFEs.",
+    "codeSnippet": "(function () {\n  var x = \"Hello!!\"; \n})();",
+    "explanation": "They are typically anonymous functions wrapped in parentheses followed by calling parentheses.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_15",
+    "question": "Explain call(), apply() and, bind() methods.",
+    "answer": "These methods allow you to manually set the value of 'this' for a function. call() takes arguments separately, apply() takes them as an array, and bind() returns a new function with bound 'this'.",
+    "codeSnippet": "var obj = { name: \"John\" };\nfunction say(greet) { console.log(greet + \" \" + this.name); }\n\nsay.call(obj, \"Hello\"); // \"Hello John\"\nsay.apply(obj, [\"Hi\"]); // \"Hi John\"\nvar boundSay = say.bind(obj);\nboundSay(\"Hola\"); // \"Hola John\"",
+    "explanation": "Useful for borrowing methods from other objects or fixing the 'this' context in callbacks.",
+    "difficulty": "Junior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_16",
+    "question": "What is the difference between exec () and test () methods in javascript?",
+    "answer": "'test()' returns a boolean (true/false) if a pattern exists. 'exec()' returns the matched text (or null) if the pattern is found.",
+    "codeSnippet": "var regex = /hello/;\nregex.test(\"hello world\"); // true\nregex.exec(\"hello world\"); // [\"hello\", index: 0, input: \"hello world\", groups: undefined]",
+    "explanation": "Both are RegExp methods. Use 'test' for simple checks and 'exec' when you need details about the match.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_17",
+    "question": "What is currying in JavaScript?",
+    "answer": "Currying is transforming a function with multiple arguments into a sequence of functions each taking a single argument.",
+    "codeSnippet": "function add(a) {\n  return function(b) {\n    return a + b;\n  }\n}\nadd(3)(4); // Returns 7",
+    "explanation": "It allows partial application of a function's arguments.",
+    "difficulty": "Junior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_18",
+    "question": "What are some advantages of using External JavaScript?",
+    "answer": "Separation of concerns (HTML vs logic), code reusability across multiple pages, improved readability, and potential caching benefits by browsers.",
+    "codeSnippet": "<script src=\"script.js\"></script>",
+    "explanation": "It keeps the HTML clean and allows developers to maintain code in a central location.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_19",
+    "question": "Explain Scope and Scope Chain in javascript.",
+    "answer": "Scope is the accessibility of variables. JS has Global, Function, and Block scope. Scope Chain is the process of looking up variables in parent scopes if not found locally.",
+    "codeSnippet": "var global = \"I am global\";\nfunction outer() {\n  var outerVar = \"I am outer\";\n  function inner() {\n    console.log(global); // Found in global scope (Scope Chain)\n  }\n}",
+    "explanation": "The engine looks in the current scope, then the parent, continuing up to the global scope until the variable is found or undefined.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_20",
+    "question": "Explain Closures in JavaScript.",
+    "answer": "A closure is a function that remembers its outer variables and can access them even after the outer function has finished executing.",
+    "codeSnippet": "function outer() {\n  var name = \"Mozilla\";\n  function inner() {\n    console.log(name);\n  }\n  return inner;\n}\nvar myFunc = outer();\nmyFunc(); // \"Mozilla\" - inner remembers 'name'",
+    "explanation": "Closures allow for data privacy and are the mechanism behind function factories and module patterns.",
+    "difficulty": "Junior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_21",
+    "question": "Mention some advantages of javascript.",
+    "answer": "It runs on client and server (Node.js), simple to learn, fast execution (client-side), rich ecosystem/frameworks, and allows dynamic interactivity on websites.",
+    "explanation": "It is the ubiquitous language of the web, supported by all modern browsers.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_22",
+    "question": "What are object prototypes?",
+    "answer": "Prototypes are the mechanism by which JavaScript objects inherit features from one another. Every object has a prototype property.",
+    "codeSnippet": "var arr = [];\narr.push(2); // .push comes from Array.prototype",
+    "explanation": "When accessing a property, JS looks at the object, then its prototype, then the prototype's prototype, forming the prototype chain.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_23",
+    "question": "What are callbacks?",
+    "answer": "A callback is a function passed as an argument to another function, which is then executed inside the outer function to complete some kind of routine or action.",
+    "codeSnippet": "function greeting(name) {\n  alert('Hello ' + name);\n}\nfunction processUserInput(callback) {\n  var name = prompt('Please enter your name.');\n  callback(name);\n}\nprocessUserInput(greeting);",
+    "explanation": "They are fundamental for asynchronous programming (e.g., events, timers, API requests).",
+    "difficulty": "Junior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_24",
+    "question": "What are the types of errors in javascript?",
+    "answer": "Mainly Syntax Errors (parsing issues preventing execution) and Logical Errors (code runs but produces wrong results). Runtime errors also exist.",
+    "codeSnippet": "Syntax Error: var x = ; \nLogical Error: var sum = a * b; // when you meant a + b",
+    "explanation": "Syntax errors stop the script immediately. Logical errors are harder to debug as the script keeps running.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_25",
+    "question": "What is memoization?",
+    "answer": "Memoization is an optimization technique that caches the results of expensive function calls and returns the cached result when the same inputs occur again.",
+    "codeSnippet": "function memoizedAdd() {\n  var cache = {};\n  return function(n) {\n    if (n in cache) { return cache[n]; }\n    else {\n      var result = n + 10;\n      cache[n] = result;\n      return result;\n    }\n  }\n}",
+    "explanation": "It trades memory usage for speed/CPU efficiency.",
+    "difficulty": "Junior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_26",
+    "question": "What is recursion in a programming language?",
+    "answer": "Recursion is a technique where a function calls itself repeatedly until it reaches a base condition (result).",
+    "codeSnippet": "function factorial(n) {\n  if (n === 0) return 1;\n  return n * factorial(n - 1);\n}",
+    "explanation": "Useful for solving problems that can be broken down into smaller, similar sub-problems (e.g., tree traversal).",
+    "difficulty": "Junior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_27",
+    "question": "What is the use of a constructor function in javascript?",
+    "answer": "Constructor functions are used to create and initialize multiple objects with similar properties and methods.",
+    "codeSnippet": "function Person(name, age) {\n  this.name = name;\n  this.age = age;\n}\nvar p1 = new Person(\"Alice\", 25);",
+    "explanation": "They act as blueprints for creating objects, conventionally named with a capital letter.",
+    "difficulty": "Junior",
+    "type": "code",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_28",
+    "question": "What is DOM?",
+    "answer": "DOM (Document Object Model) is a programming interface for HTML and XML documents. It represents the page so that programs can change the document structure, style, and content.",
+    "codeSnippet": "document.getElementById(\"demo\").innerHTML = \"Hello World!\";",
+    "explanation": "The browser creates the DOM tree when a web page is loaded.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_29",
+    "question": "Which method is used to retrieve a character from a certain index?",
+    "answer": "The `charAt()` method is used to get the character at a specific index in a string.",
+    "codeSnippet": "var str = \"Hello\";\nvar char = str.charAt(0); // \"H\"",
+    "explanation": "Indices are zero-based.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_30",
+    "question": "What do you mean by BOM?",
+    "answer": "BOM (Browser Object Model) allows JavaScript to interact with the browser. The default object is `window`.",
+    "codeSnippet": "window.alert(\"Hello\");\nwindow.location.href;",
+    "explanation": "It includes objects like navigator, history, screen, location, and document.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  },
+  {
+    "id": "js_31",
+    "question": "What is the distinction between client-side and server-side JavaScript?",
+    "answer": "Client-side JS runs in the user's browser (manipulating DOM, user interaction). Server-side JS runs on a server (e.g., Node.js, accessing databases, file systems).",
+    "codeSnippet": "Client: document.getElementById('id');\nServer: require('fs').readFile(...);",
+    "explanation": "Client-side is visible to users; server-side handles backend logic and data processing.",
+    "difficulty": "Junior",
+    "type": "theory",
+    "category": "JavaScript"
+  }
+]

@@ -1,0 +1,95 @@
+{
+    "language": "JavaScript",
+    "categories": [
+        {
+            "id": "basics",
+            "title": "Basics",
+            "difficulty": "easy",
+            "color": "#10B981",
+            "icon": "📗",
+            "topics": [
+                {
+                    "id": "variables",
+                    "title": "Variables & Data Types",
+                    "file": "basics/variables.json",
+                    "estimatedTime": "10 min",
+                    "difficulty": "easy"
+                },
+                {
+                    "id": "functions",
+                    "title": "Functions & Scope",
+                    "file": "basics/functions.json",
+                    "estimatedTime": "15 min",
+                    "difficulty": "easy"
+                },
+                {
+                    "id": "arrays",
+                    "title": "Arrays & Objects",
+                    "file": "basics/arrays.json",
+                    "estimatedTime": "12 min",
+                    "difficulty": "easy"
+                }
+            ]
+        },
+        {
+            "id": "intermediate",
+            "title": "Intermediate",
+            "difficulty": "medium",
+            "color": "#F59E0B",
+            "icon": "📙",
+            "topics": [
+                {
+                    "id": "closures",
+                    "title": "Closures",
+                    "file": "intermediate/closures.json",
+                    "estimatedTime": "15 min",
+                    "difficulty": "medium"
+                },
+                {
+                    "id": "promises",
+                    "title": "Promises & Async/Await",
+                    "file": "intermediate/promises.json",
+                    "estimatedTime": "20 min",
+                    "difficulty": "medium"
+                },
+                {
+                    "id": "destructuring",
+                    "title": "Destructuring & Spread",
+                    "file": "intermediate/destructuring.json",
+                    "estimatedTime": "10 min",
+                    "difficulty": "medium"
+                }
+            ]
+        },
+        {
+            "id": "advanced",
+            "title": "Advanced",
+            "difficulty": "hard",
+            "color": "#EF4444",
+            "icon": "📕",
+            "topics": [
+                {
+                    "id": "event-loop",
+                    "title": "Event Loop & Concurrency",
+                    "file": "advanced/event-loop.json",
+                    "estimatedTime": "25 min",
+                    "difficulty": "hard"
+                },
+                {
+                    "id": "prototypes",
+                    "title": "Prototypes & Inheritance",
+                    "file": "advanced/prototypes.json",
+                    "estimatedTime": "20 min",
+                    "difficulty": "hard"
+                },
+                {
+                    "id": "design-patterns",
+                    "title": "Design Patterns",
+                    "file": "advanced/design-patterns.json",
+                    "estimatedTime": "30 min",
+                    "difficulty": "hard"
+                }
+            ]
+        }
+    ]
+}

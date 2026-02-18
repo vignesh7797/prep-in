@@ -1,0 +1,49 @@
+{
+    "id": "accessibility",
+    "title": "Accessibility & ARIA",
+    "difficulty": "hard",
+    "estimatedTime": "15 min",
+    "theory": [
+        {
+            "heading": "What is Web Accessibility?",
+            "text": "Web accessibility (a11y) ensures websites are usable by everyone, including people with disabilities. This includes visual, auditory, motor, and cognitive impairments. Accessible websites use semantic HTML, proper heading hierarchy, alt text for images, keyboard navigation, and ARIA attributes. Accessibility is not just ethical - it's often legally required."
+        },
+        {
+            "heading": "ARIA (Accessible Rich Internet Applications)",
+            "text": "ARIA is a set of attributes that make web content more accessible to assistive technologies like screen readers. ARIA provides roles (what an element is), properties (characteristics), and states (current condition). Use ARIA only when semantic HTML isn't sufficient. The first rule of ARIA: don't use ARIA if you can use semantic HTML instead."
+        },
+        {
+            "heading": "Keyboard Navigation",
+            "text": "All interactive elements must be keyboard accessible. Use native elements (<button>, <a>, <input>) which are keyboard-accessible by default. Custom interactive elements need tabindex='0' to be focusable and keyboard event handlers. The Tab key should move focus logically through the page. Provide visible focus indicators with CSS :focus."
+        },
+        {
+            "heading": "Screen Reader Support",
+            "text": "Screen readers announce content to visually impaired users. Use semantic HTML for proper structure, alt text for images, labels for form inputs, and ARIA labels for custom widgets. Provide skip links to bypass repetitive navigation. Use aria-live regions to announce dynamic content changes. Test with actual screen readers (NVDA, JAWS, VoiceOver)."
+        }
+    ],
+    "codeExamples": [
+        {
+            "title": "Semantic HTML for Accessibility",
+            "code": "<!-- ✅ Good: Semantic and accessible -->\n<nav aria-label=\"Main navigation\">\n  <ul>\n    <li><a href=\"/\">Home</a></li>\n    <li><a href=\"/about\">About</a></li>\n  </ul>\n</nav>\n\n<main>\n  <article>\n    <h1>Article Title</h1>\n    <p>Content...</p>\n  </article>\n</main>\n\n<!-- ❌ Bad: Non-semantic -->\n<div class=\"nav\">\n  <div onclick=\"navigate('/')\">Home</div>\n  <div onclick=\"navigate('/about')\">About</div>\n</div>\n\n<div class=\"content\">\n  <div class=\"title\">Article Title</div>\n  <div>Content...</div>\n</div>",
+            "explanation": "Use semantic elements (<nav>, <main>, <article>, <h1>) instead of generic <div>. Use <a> for links and <button> for actions - they're keyboard accessible by default. The aria-label provides context for screen readers when multiple navs exist."
+        },
+        {
+            "title": "ARIA Roles and Properties",
+            "code": "<!-- Custom button (use <button> when possible) -->\n<div role=\"button\" \n     tabindex=\"0\" \n     aria-pressed=\"false\"\n     onclick=\"toggleButton(this)\"\n     onkeypress=\"handleKeyPress(event, this)\">\n  Toggle\n</div>\n\n<!-- Alert for important messages -->\n<div role=\"alert\" aria-live=\"assertive\">\n  Form submitted successfully!\n</div>\n\n<!-- Expandable section -->\n<button aria-expanded=\"false\" \n        aria-controls=\"content-1\"\n        onclick=\"toggleSection(this)\">\n  Show Details\n</button>\n<div id=\"content-1\" hidden>\n  Hidden content...\n</div>\n\n<!-- Progress indicator -->\n<div role=\"progressbar\" \n     aria-valuenow=\"60\" \n     aria-valuemin=\"0\" \n     aria-valuemax=\"100\">\n  60% Complete\n</div>",
+            "explanation": "Use role to define element purpose, aria-pressed for toggle states, aria-expanded for collapsible sections, aria-controls to link controls to content, and aria-live for dynamic updates. Always add tabindex='0' and keyboard handlers for custom interactive elements."
+        },
+        {
+            "title": "Form Accessibility",
+            "code": "<!-- Proper label association -->\n<label for=\"username\">Username:</label>\n<input type=\"text\" \n       id=\"username\" \n       name=\"username\"\n       required \n       aria-required=\"true\"\n       aria-describedby=\"username-help\">\n<small id=\"username-help\">Must be 3-20 characters</small>\n\n<!-- Error message -->\n<input type=\"email\" \n       id=\"email\"\n       aria-invalid=\"true\"\n       aria-describedby=\"email-error\">\n<span id=\"email-error\" role=\"alert\">\n  Please enter a valid email address\n</span>\n\n<!-- Fieldset for grouped inputs -->\n<fieldset>\n  <legend>Contact Preferences</legend>\n  <label><input type=\"checkbox\" name=\"email\"> Email</label>\n  <label><input type=\"checkbox\" name=\"sms\"> SMS</label>\n</fieldset>\n\n<!-- Skip link for keyboard users -->\n<a href=\"#main-content\" class=\"skip-link\">\n  Skip to main content\n</a>",
+            "explanation": "Connect labels to inputs with for/id. Use aria-describedby to link help text and errors. Set aria-invalid='true' for validation errors. Use <fieldset> and <legend> to group related inputs. Provide skip links to bypass repetitive navigation."
+        }
+    ],
+    "keyTakeaways": [
+        "Use semantic HTML first - only use ARIA when necessary",
+        "All interactive elements must be keyboard accessible",
+        "Provide alt text for images, labels for form inputs",
+        "Use aria-label, aria-describedby for additional context",
+        "Ensure sufficient color contrast (4.5:1 for text)",
+        "Test with keyboard navigation and screen readers"
+    ]
+}

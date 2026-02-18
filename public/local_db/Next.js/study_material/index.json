@@ -1,0 +1,21 @@
+{
+    "language": "Next.js",
+    "categories": [
+        {
+            "id": "basics",
+            "title": "Next.js Fundamentals",
+            "difficulty": "medium",
+            "color": "#000000",
+            "icon": "▲",
+            "topics": [
+                {
+                    "id": "nextjs-intro",
+                    "title": "Next.js Basics",
+                    "file": "basics/nextjs-intro.json",
+                    "estimatedTime": "15 min",
+                    "difficulty": "medium"
+                }
+            ]
+        }
+    ]
+}
