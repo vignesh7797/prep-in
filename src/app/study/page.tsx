@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, Code2, FileJson, Globe, Layers, Server } from "lucide-react";
+import { BookOpen, Code2, FileJson, Globe, Layers, Server, LucideIcon } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -7,13 +7,22 @@ export const metadata: Metadata = {
     description: "Deep dive into frontend interview topics with our interactive study guides. Master HTML, CSS, JavaScript, React, and more.",
 };
 
+const ICON_MAP: Record<string, LucideIcon> = {
+    Globe,
+    Layers,
+    FileJson,
+    Code2,
+    Server,
+    BookOpen
+};
+
 const TOPICS = [
-    { id: "html", title: "HTML", icon: Globe, color: "bg-orange-500" },
-    { id: "css", title: "CSS", icon: Layers, color: "bg-blue-500" },
-    { id: "javascript", title: "JavaScript", icon: FileJson, color: "bg-yellow-500" },
-    { id: "react", title: "React", icon: Code2, color: "bg-cyan-500" },
-    { id: "nextjs", title: "Next.js", icon: Server, color: "bg-gray-800" },
-    { id: "nodejs", title: "Node.js", icon: Server, color: "bg-green-600" },
+    { id: "html", title: "HTML", icon: "Globe", color: "bg-orange-500" },
+    { id: "css", title: "CSS", icon: "Layers", color: "bg-blue-500" },
+    { id: "javascript", title: "JavaScript", icon: "FileJson", color: "bg-yellow-500" },
+    { id: "react", title: "React", icon: "Code2", color: "bg-cyan-500" },
+    { id: "nextjs", title: "Next.js", icon: "Server", color: "bg-gray-800" },
+    { id: "nodejs", title: "Node.js", icon: "Server", color: "bg-green-600" },
 ];
 
 export default function StudyLandingPage() {
@@ -35,7 +44,7 @@ export default function StudyLandingPage() {
             <main className="max-w-4xl mx-auto p-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {TOPICS.map((topic) => {
-                        const Icon = topic.icon;
+                        const Icon = ICON_MAP[topic.icon] || Globe;
                         return (
                             <Link
                                 key={topic.id}

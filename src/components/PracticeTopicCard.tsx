@@ -2,14 +2,24 @@
 
 import { useProgress } from "@/hooks/useProgress";
 import Link from "next/link";
-import { LucideIcon } from "lucide-react";
+import { LucideIcon, Code2, FileJson, Globe, Layers, Server, Database, BookOpen } from "lucide-react";
+
+const ICON_MAP: Record<string, LucideIcon> = {
+    Globe,
+    Layers,
+    FileJson,
+    Code2,
+    Server,
+    Database,
+    BookOpen
+};
 
 interface PracticeTopicCardProps {
     topic: {
         id: string;
         title: string;
         count: number;
-        icon: LucideIcon;
+        icon: string; // Changed to string
         color: string;
         description: string;
     };
@@ -17,7 +27,7 @@ interface PracticeTopicCardProps {
 
 export default function PracticeTopicCard({ topic }: PracticeTopicCardProps) {
     const { stats } = useProgress();
-    const Icon = topic.icon;
+    const Icon = ICON_MAP[topic.icon] || Globe;
     const progress = stats?.[topic.title as keyof typeof stats] || 0;
 
     return (

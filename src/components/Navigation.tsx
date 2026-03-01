@@ -3,21 +3,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
-import { Home, Target, BookOpen, Clock, LogOut, Terminal, Settings } from "lucide-react";
+import { Home, Target, BookOpen, Clock, LogOut, Terminal, Settings, Search } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useSearch } from "@/context/SearchContext";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navigation() {
     const pathname = usePathname();
     const { user, logout } = useAuth();
+    const { openSearch } = useSearch();
     const [isVisible, setIsVisible] = useState(true);
     const lastScrollY = useRef(0);
 
     useEffect(() => {
         const handleScroll = () => {
             const currentScrollY = window.scrollY;
-            // Show/hide based on scroll direction and minimum scroll amount
             if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
                 setIsVisible(false);
             } else {
@@ -55,6 +56,16 @@ export default function Navigation() {
                 </div>
 
                 <nav className="flex-1 space-y-2">
+                    {/* Search Trigger */}
+                    <button
+                        onClick={openSearch}
+                        className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-muted-foreground hover:text-foreground hover:bg-white/5 transition-all font-bold tracking-tight group mb-4 border border-white/5 bg-white/5"
+                    >
+                        <Search className="w-5 h-5 transition-transform group-hover:scale-110" />
+                        <span>Search</span>
+                        <kbd className="ml-auto text-[10px] font-black opacity-20 group-hover:opacity-40 transition-opacity">⌘K</kbd>
+                    </button>
+
                     {links.map((link) => {
                         const Icon = link.icon;
                         const isActive = pathname === link.href;
@@ -148,6 +159,14 @@ export default function Navigation() {
                                 </Link>
                             )
                         })}
+                        {/* Mobile Search Trigger */}
+                        <button
+                            onClick={openSearch}
+                            className="relative flex flex-col items-center gap-1 p-4 rounded-2xl transition-all text-muted-foreground hover:text-foreground"
+                        >
+                            <Search className="w-6 h-6 transition-transform hover:scale-110" />
+                            <span className="text-[10px] font-black uppercase tracking-widest">Search</span>
+                        </button>
                     </div>
                 </motion.nav>
             </AnimatePresence>

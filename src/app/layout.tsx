@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
+import { SearchProvider, useSearch } from "@/context/SearchContext";
 import Navigation from "@/components/Navigation";
 import Header from "@/components/Header";
 import ScrollToTop from "@/components/ScrollToTop";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { ToastProvider } from "@/components/ToastProvider";
+import GlobalSearch from "@/components/GlobalSearch";
+import { AnimatePresence, motion } from "framer-motion";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,6 +22,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  // ... existing metadata ...
   title: {
     default: "Prep-In | Free Interview Preparation for Developers",
     template: "%s | Prep-In"
@@ -99,12 +103,14 @@ export default function RootLayout({
         <ErrorBoundary>
           <ToastProvider>
             <AuthProvider>
-              <ScrollToTop />
-              <Header />
-              <Navigation />
-              <main className="lg:pl-64 pt-14 min-h-screen">
-                {children}
-              </main>
+              <SearchProvider>
+                <ScrollToTop />
+                <Header />
+                <Navigation />
+                <main className="lg:pl-64 pt-14 min-h-screen">
+                  {children}
+                </main>
+              </SearchProvider>
             </AuthProvider>
           </ToastProvider>
         </ErrorBoundary>

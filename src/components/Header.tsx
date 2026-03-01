@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { Search, Moon, Sun, User, Terminal, ArrowLeft } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useSearch } from "@/context/SearchContext";
 import { motion, AnimatePresence } from "framer-motion";
 import GlobalSearch from "./GlobalSearch";
 
@@ -11,8 +12,8 @@ export default function Header() {
     const router = useRouter();
     const pathname = usePathname();
     const { user } = useAuth();
+    const { openSearch } = useSearch();
     const [theme, setTheme] = useState<"light" | "dark">("dark");
-    const [showSearch, setShowSearch] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
 
     // Track scroll position
@@ -45,7 +46,7 @@ export default function Header() {
     }, [theme]);
 
     const isHomePage = pathname === "/";
-    const showSearchIcon = !isHomePage || isScrolled;
+    const showSearchIcon = true; // Always show search icon for better accessibility
 
     // Define main navigation pages
     const mainPages = [
@@ -141,7 +142,7 @@ export default function Header() {
                         {/* Search Icon */}
                         {showSearchIcon && (
                             <button
-                                onClick={() => setShowSearch(true)}
+                                onClick={openSearch}
                                 className="p-2 hover:bg-secondary rounded-full transition-colors"
                                 aria-label="Search"
                             >
@@ -172,26 +173,6 @@ export default function Header() {
                     </div>
                 </div>
             </header>
-
-            {/* Search Modal */}
-            <AnimatePresence>
-                {showSearch && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 bg-black/40 backdrop-blur-xl z-100 flex items-start justify-center pt-[15vh] px-4"
-                        onClick={() => setShowSearch(false)}
-                    >
-                        <div
-                            className="w-full max-w-2xl"
-                            onClick={(e) => e.stopPropagation()}
-                        >
-                            <GlobalSearch variant="modal" onClose={() => setShowSearch(false)} />
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
         </>
     );
 }

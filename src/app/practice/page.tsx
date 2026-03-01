@@ -10,12 +10,12 @@ export const metadata: Metadata = {
 };
 
 const TOPICS = [
-    { id: "HTML", title: "HTML", count: 45, icon: Globe, color: "bg-orange-500", description: "Semantic markup & accessibility" },
-    { id: "CSS", title: "CSS", count: 60, icon: Layers, color: "bg-blue-500", description: "Layout, styling & animations" },
-    { id: "JavaScript", title: "JavaScript", count: 120, icon: FileJson, color: "bg-yellow-500", description: "Core language & ES6+" },
-    { id: "React", title: "React", count: 80, icon: Code2, color: "bg-cyan-500", description: "Hooks, components & patterns" },
-    { id: "Next.js", title: "Next.js", count: 50, icon: Server, color: "bg-gray-800", description: "SSR, routing & optimization" },
-    { id: "Node.js", title: "Node.js", count: 70, icon: Database, color: "bg-green-600", description: "Backend & APIs" },
+    { id: "HTML", title: "HTML", count: 45, icon: "Globe", color: "bg-orange-500", description: "Semantic markup & accessibility" },
+    { id: "CSS", title: "CSS", count: 60, icon: "Layers", color: "bg-blue-500", description: "Layout, styling & animations" },
+    { id: "JavaScript", title: "JavaScript", count: 120, icon: "FileJson", color: "bg-yellow-500", description: "Core language & ES6+" },
+    { id: "React", title: "React", count: 80, icon: "Code2", color: "bg-cyan-500", description: "Hooks, components & patterns" },
+    { id: "Next.js", title: "Next.js", count: 50, icon: "Server", color: "bg-gray-800", description: "SSR, routing & optimization" },
+    { id: "Node.js", title: "Node.js", count: 70, icon: "Database", color: "bg-green-600", description: "Backend & APIs" },
 ];
 
 export default function PracticeLandingPage() {
